@@ -27,6 +27,10 @@ public final class ComandoRaca implements TabExecutor {
             p.sendMessage(Component.text("Raca desconhecida: " + id, NamedTextColor.RED));
             return;
         }
+        if (!r.permitida(p)) {
+            p.sendMessage(Component.text("Somente operadores podem pegar a raca " + r.nome() + ".", NamedTextColor.RED));
+            return;
+        }
         String atual = pl.idRaca(p);
         if (r.id().equals(atual)) {
             p.sendMessage(Component.text("Voce ja e " + r.nome() + ".", NamedTextColor.YELLOW));
@@ -71,6 +75,10 @@ public final class ComandoRaca implements TabExecutor {
                     Raca r = pl.raca(a[2]).orElse(null);
                     if (r == null) {
                         s.sendMessage(Component.text("Raca desconhecida.", NamedTextColor.RED));
+                        return true;
+                    }
+                    if (!r.permitida(alvo)) {
+                        s.sendMessage(Component.text(alvo.getName() + " nao e operador; a raca " + r.nome() + " e so para operadores.", NamedTextColor.RED));
                         return true;
                     }
                     pl.definirRaca(alvo, r);

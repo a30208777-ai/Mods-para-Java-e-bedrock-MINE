@@ -449,6 +449,11 @@
         "minecraft:scale": {
           "value": 1.5
         }
+      },
+      "omomc:escala_160": {
+        "minecraft:scale": {
+          "value": 1.6
+        }
       }
     },
     "events": {
@@ -504,7 +509,8 @@
             "omomc:escala_130",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -532,7 +538,8 @@
             "omomc:escala_130",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -560,7 +567,8 @@
             "omomc:escala_130",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -588,7 +596,8 @@
             "omomc:escala_130",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -616,7 +625,8 @@
             "omomc:escala_130",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -644,7 +654,8 @@
             "omomc:escala_130",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -672,7 +683,8 @@
             "omomc:escala_130",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -700,7 +712,8 @@
             "omomc:escala_130",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -728,7 +741,8 @@
             "omomc:escala_130",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -756,7 +770,8 @@
             "omomc:escala_130",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -784,7 +799,8 @@
             "omomc:escala_130",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -812,7 +828,8 @@
             "omomc:escala_130",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -840,7 +857,8 @@
             "omomc:escala_130",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -868,7 +886,8 @@
             "omomc:escala_130",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -896,7 +915,8 @@
             "omomc:escala_120",
             "omomc:escala_140",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -924,7 +944,8 @@
             "omomc:escala_120",
             "omomc:escala_130",
             "omomc:escala_145",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -952,7 +973,8 @@
             "omomc:escala_120",
             "omomc:escala_130",
             "omomc:escala_140",
-            "omomc:escala_150"
+            "omomc:escala_150",
+            "omomc:escala_160"
           ]
         },
         "add": {
@@ -980,12 +1002,42 @@
             "omomc:escala_120",
             "omomc:escala_130",
             "omomc:escala_140",
-            "omomc:escala_145"
+            "omomc:escala_145",
+            "omomc:escala_160"
           ]
         },
         "add": {
           "component_groups": [
             "omomc:escala_150"
+          ]
+        }
+      },
+      "omomc:escala_160": {
+        "remove": {
+          "component_groups": [
+            "omomc:escala_30",
+            "omomc:escala_35",
+            "omomc:escala_40",
+            "omomc:escala_50",
+            "omomc:escala_60",
+            "omomc:escala_72",
+            "omomc:escala_80",
+            "omomc:escala_85",
+            "omomc:escala_90",
+            "omomc:escala_100",
+            "omomc:escala_108",
+            "omomc:escala_110",
+            "omomc:escala_115",
+            "omomc:escala_120",
+            "omomc:escala_130",
+            "omomc:escala_140",
+            "omomc:escala_145",
+            "omomc:escala_150"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "omomc:escala_160"
           ]
         }
       }

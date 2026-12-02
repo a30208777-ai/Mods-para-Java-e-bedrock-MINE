@@ -63,6 +63,18 @@ public abstract class Raca {
     /** IDs das racas inimigas: causa mais dano nelas. */
     public Set<String> inimigos() { return Set.of(); }
 
+    /**
+     * Permissao necessaria para pegar esta raca (null = qualquer um).
+     * Ex.: o Deus usa "onemapas.raca.deus" (so operadores).
+     */
+    public String permissao() { return null; }
+
+    /** O jogador pode pegar/manter esta raca? */
+    public final boolean permitida(Player p) {
+        String perm = permissao();
+        return perm == null || p.hasPermission(perm);
+    }
+
     /** null = pode transformar; texto = motivo de nao poder. */
     public String podeTransformar(Player p) { return null; }
 

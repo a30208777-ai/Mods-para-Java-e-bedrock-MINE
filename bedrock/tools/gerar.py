@@ -5,10 +5,10 @@ import json, os, uuid
 RAIZ = os.path.join(os.path.dirname(__file__), "..")
 NS = uuid.UUID("6f0a1c2e-0a4e-4d6b-9a51-0e3a2c1b0001")
 VERSAO = [1, 0, 0]
-SERVER = "2.0.0"
+SERVER = "2.1.0"
 SERVER_UI = "2.0.0"
 MIN_ENGINE = [1, 26, 30]
-ESCALAS = [0.3, 0.35, 0.4, 0.5, 0.6, 0.72, 0.8, 0.85, 0.9, 1.0, 1.08, 1.1, 1.15, 1.2, 1.3, 1.4, 1.45, 1.5]
+ESCALAS = [0.3, 0.35, 0.4, 0.5, 0.6, 0.72, 0.8, 0.85, 0.9, 1.0, 1.08, 1.1, 1.15, 1.2, 1.3, 1.4, 1.45, 1.5, 1.6]
 
 def u(nome):
     return str(uuid.uuid5(NS, nome))
@@ -102,6 +102,7 @@ RACAS = {
     "fada": ("Fada", "Raca Fada com forma alada (voo), po de fada que cura e tamanho minusculo."),
     "elfo": ("Elfo", "Raca Elfo com Graca Elfica, flechas mais fortes e agilidade."),
     "orc": ("Orc", "Raca Orc com Furia Orc, tamanho gigante, rugido e forca bruta."),
+    "deus": ("Deus", "Raca Deus: todos os poderes das racas, sem fraquezas. Somente operadores."),
 }
 for rid, (nome, desc) in RACAS.items():
     escrever("%s_BP/manifest.json" % nome, {

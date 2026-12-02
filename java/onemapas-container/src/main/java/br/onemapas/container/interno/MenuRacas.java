@@ -44,6 +44,10 @@ public final class MenuRacas implements InventoryHolder {
             if (!r.inimigos().isEmpty()) {
                 lore.add(Component.text("Inimigos: " + String.join(", ", r.inimigos()), NamedTextColor.RED).decoration(TextDecoration.ITALIC, false));
             }
+            if (r.permissao() != null) {
+                lore.add(Component.text(r.permitida(p) ? "Somente operadores (liberado para voce)" : "Bloqueado: somente operadores",
+                        r.permitida(p) ? NamedTextColor.AQUA : NamedTextColor.DARK_RED).decoration(TextDecoration.ITALIC, false));
+            }
             if (r.id().equals(atual)) {
                 lore.add(Component.text("(sua raca atual)", NamedTextColor.GREEN).decoration(TextDecoration.ITALIC, false));
             }

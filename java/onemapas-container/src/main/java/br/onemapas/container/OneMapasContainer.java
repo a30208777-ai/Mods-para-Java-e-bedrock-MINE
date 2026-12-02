@@ -218,6 +218,12 @@ public final class OneMapasContainer extends JavaPlugin implements OneMapasApi {
         for (Player p : Bukkit.getOnlinePlayers()) {
             Raca r = racaDe(p).orElse(null);
             if (r == null || p.isDead()) continue;
+            if (!r.permitida(p)) {
+                // perdeu a permissao (ex.: deixou de ser operador)
+                p.sendMessage(Component.text("Voce perdeu a permissao para ser " + r.nome() + ".", NamedTextColor.RED));
+                definirRaca(p, null);
+                continue;
+            }
             boolean t = transformado(p);
             if (!t && r.transformacaoForcada(p)) {
                 transformar(p, true, true);

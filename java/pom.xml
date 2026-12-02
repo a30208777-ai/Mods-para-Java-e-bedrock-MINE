@@ -17,6 +17,7 @@
     <module>fada</module>
     <module>elfo</module>
     <module>orc</module>
+    <module>deus</module>
   </modules>
 
   <properties>
