@@ -9,8 +9,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.Particle;
-import org.bukkit.Sound;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -41,9 +39,9 @@ public final class Vampiro extends Raca {
     public double escala(boolean t) { return t ? 0.35 : 1.0; }
 
     @Override
-    public Map<Attribute, Double> atributos(boolean t) {
-        if (t) return Map.of(Attribute.MOVEMENT_SPEED, 0.03, Attribute.FLYING_SPEED, 0.03, Attribute.MAX_HEALTH, -6.0);
-        return Map.of(Attribute.ATTACK_DAMAGE, 1.0, Attribute.MOVEMENT_SPEED, 0.01);
+    public Map<String, Double> atributos(boolean t) {
+        if (t) return Map.of("movement_speed", 0.03, "flying_speed", 0.03, "max_health", -6.0);
+        return Map.of("attack_damage", 1.0, "movement_speed", 0.01);
     }
 
     @Override
@@ -54,14 +52,14 @@ public final class Vampiro extends Raca {
 
     @Override
     public void aoTransformar(Player p) {
-        som(p, Sound.ENTITY_BAT_TAKEOFF, 1.5f, 0.8f);
+        som(p, "entity.bat.takeoff", 1.5f, 0.8f);
         p.getWorld().spawnParticle(Particle.DUST, p.getLocation().add(0, 1, 0), 60, 0.5, 0.8, 0.5, 0, SANGUE);
         particulas(p, Particle.LARGE_SMOKE, 40);
     }
 
     @Override
     public void aoDestransformar(Player p) {
-        som(p, Sound.ENTITY_BAT_DEATH, 1f, 0.6f);
+        som(p, "entity.bat.death", 1f, 0.6f);
         particulas(p, Particle.SMOKE, 30);
     }
 
@@ -73,7 +71,7 @@ public final class Vampiro extends Raca {
             efeito(p, PotionEffectType.SPEED, 0);
         }
         if (t) {
-            if (Math.random() < 0.15) som(p, Sound.ENTITY_BAT_AMBIENT, 0.6f, 1.2f);
+            if (Math.random() < 0.15) som(p, "entity.bat.ambient", 0.6f, 1.2f);
             p.getWorld().spawnParticle(Particle.DUST, p.getLocation().add(0, 0.3, 0), 3, 0.2, 0.2, 0.2, 0, SANGUE);
         }
         // sol
@@ -91,7 +89,7 @@ public final class Vampiro extends Raca {
     public double danoCausado(Player p, Entity alvo, double dano, boolean t) {
         if (alvo instanceof LivingEntity le && !(le.getType().name().contains("SKELETON") || le.getType().name().contains("ZOMBIE"))) {
             double cura = dano * (t ? 0.5 : 0.25);
-            var vida = p.getAttribute(Attribute.MAX_HEALTH);
+            var vida = instancia(p, "max_health");
             double max = vida == null ? 20 : vida.getValue();
             p.setHealth(Math.min(max, p.getHealth() + cura));
             p.setFoodLevel(Math.min(20, p.getFoodLevel() + 1));

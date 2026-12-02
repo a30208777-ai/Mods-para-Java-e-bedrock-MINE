@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>br.onemapas</groupId>
   <artifactId>onemapas-mods</artifactId>
-  <version>1.2.0</version>
+  <version>1.2.1</version>
   <packaging>pom</packaging>
   <name>One Mapas Official Mods</name>
 
@@ -21,9 +21,10 @@
   </modules>
 
   <properties>
-    <maven.compiler.release>25</maven.compiler.release>
+    <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <paper.version>26.3.build.273-stable</paper.version>
+    <!-- compila contra a API mais antiga suportada; roda do 1.21 ate o 26.x -->
+    <paper.version>1.21.1-R0.1-SNAPSHOT</paper.version>
   </properties>
 
   <repositories>

@@ -7,8 +7,6 @@ import br.onemapas.container.api.Raca;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.Particle;
-import org.bukkit.Sound;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
@@ -35,16 +33,16 @@ public final class Anao extends Raca {
     public double escala(boolean t) { return t ? 0.85 : 0.72; }
 
     @Override
-    public Map<Attribute, Double> atributos(boolean t) {
-        if (!t) return Map.of(Attribute.MAX_HEALTH, 4.0, Attribute.BLOCK_BREAK_SPEED, 0.3, Attribute.ARMOR, 2.0);
+    public Map<String, Double> atributos(boolean t) {
+        if (!t) return Map.of("max_health", 4.0, "block_break_speed", 0.3, "armor", 2.0);
         return Map.of(
-                Attribute.MAX_HEALTH, 8.0,
-                Attribute.ARMOR, 8.0,
-                Attribute.ARMOR_TOUGHNESS, 4.0,
-                Attribute.KNOCKBACK_RESISTANCE, 0.7,
-                Attribute.ATTACK_DAMAGE, 3.0,
-                Attribute.BLOCK_BREAK_SPEED, 0.8,
-                Attribute.MOVEMENT_SPEED, -0.01);
+                "max_health", 8.0,
+                "armor", 8.0,
+                "armor_toughness", 4.0,
+                "knockback_resistance", 0.7,
+                "attack_damage", 3.0,
+                "block_break_speed", 0.8,
+                "movement_speed", -0.01);
     }
 
     @Override
@@ -52,8 +50,8 @@ public final class Anao extends Raca {
 
     @Override
     public void aoTransformar(Player p) {
-        som(p, Sound.BLOCK_ANVIL_LAND, 1f, 0.6f);
-        som(p, Sound.ITEM_ARMOR_EQUIP_NETHERITE, 1.5f, 0.8f);
+        som(p, "block.anvil.land", 1f, 0.6f);
+        som(p, "item.armor.equip_netherite", 1.5f, 0.8f);
         p.getWorld().spawnParticle(Particle.BLOCK, p.getLocation().add(0, 0.8, 0), 60, 0.4, 0.5, 0.4, 0, Material.STONE.createBlockData());
     }
 
@@ -80,7 +78,7 @@ public final class Anao extends Raca {
             b.getWorld().dropItemNaturally(b.getLocation().add(0.5, 0.5, 0.5), drop);
         }
         b.getWorld().spawnParticle(Particle.HAPPY_VILLAGER, b.getLocation().add(0.5, 0.5, 0.5), 10, 0.3, 0.3, 0.3, 0);
-        som(p, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.7f, 1.4f);
+        som(p, "entity.experience_orb.pickup", 0.7f, 1.4f);
     }
 
     @Override

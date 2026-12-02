@@ -52,7 +52,7 @@ def aplicar_poms(antiga, nova):
 
 def compilar():
     env = dict(os.environ)
-    jdk = "/usr/lib/jvm/java-25-openjdk-amd64"
+    jdk = "/usr/lib/jvm/java-21-openjdk-amd64"
     if os.path.isdir(jdk):
         env["JAVA_HOME"] = jdk
     shutil.rmtree(os.path.join(RAIZ, "java", "dist"), ignore_errors=True)

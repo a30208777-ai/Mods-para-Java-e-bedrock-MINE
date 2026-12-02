@@ -8,7 +8,9 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
-import org.bukkit.Sound;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
@@ -54,8 +56,12 @@ public abstract class Raca {
     /** Tamanho do jogador (1.0 = normal). */
     public double escala(boolean transformado) { return 1.0; }
 
-    /** Bonus somados aos atributos base (ex.: MAX_HEALTH +4). Nao inclua SCALE aqui; use {@link #escala}. */
-    public Map<Attribute, Double> atributos(boolean transformado) { return Map.of(); }
+    /**
+     * Bonus somados aos atributos base, pelo nome do atributo do Minecraft
+     * (ex.: "max_health" +4, "movement_speed" +0.02). Funciona do 1.21 ao 26.x.
+     * Nao inclua "scale" aqui; use {@link #escala}.
+     */
+    public Map<String, Double> atributos(boolean transformado) { return Map.of(); }
 
     /** Se o jogador pode voar (sobrevivencia) nesta forma. */
     public boolean podeVoar(boolean transformado) { return false; }
@@ -113,8 +119,28 @@ public abstract class Raca {
         p.getWorld().spawnParticle(particula, l, qtd, 0.4, p.getHeight() / 3, 0.4, 0.02);
     }
 
-    protected static void som(Player p, Sound som, float volume, float tom) {
+    /** Toca um som pelo nome (ex.: "entity.wolf.growl"). Som inexistente na versao do servidor e ignorado. */
+    protected static void som(Player p, String som, float volume, float tom) {
         p.getWorld().playSound(p.getLocation(), som, volume, tom);
+    }
+
+    /**
+     * Acha um atributo pelo nome em qualquer versao: "max_health" (1.21.3+) ou
+     * "generic.max_health" / "player.block_break_speed" (1.21 a 1.21.2).
+     */
+    public static Attribute atributo(String nome) {
+        for (String prefixo : new String[] {"", "generic.", "player."}) {
+            NamespacedKey k = NamespacedKey.minecraft(prefixo + nome);
+            Attribute a = Registry.ATTRIBUTE.get(k);
+            if (a != null) return a;
+        }
+        return null;
+    }
+
+    /** Instancia do atributo no jogador (ou null). */
+    protected static AttributeInstance instancia(Player p, String nome) {
+        Attribute a = atributo(nome);
+        return a == null ? null : p.getAttribute(a);
     }
 
     protected static boolean ehNoite(Player p) {
