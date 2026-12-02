@@ -7,7 +7,7 @@ export const TAG_T = "omomc_transformado";
 
 /**
  * Registra a raca no Container e liga os ganchos.
- * @param {{id:string,nome:string,cor:string,transformacao:string,descricao:string[],escala:number[],voa:boolean[],inimigos:string[],soNoite?:boolean}} def
+ * @param {{id:string,nome:string,cor:string,transformacao:string,descricao:string[],escala:number[],voa:boolean[],inimigos:string[],soNoite?:boolean,permissao?:string}} def
  * @param {{tick?:(p:Player,t:boolean)=>void, aoTransformar?:(p:Player,forcado:boolean)=>void, aoDestransformar?:(p:Player,forcado:boolean)=>void}} ganchos
  */
 export function registrar(def, ganchos) {

@@ -10,7 +10,7 @@
 //   omomc:raca_definida      (nucleo -> mods) {jogador, raca, anterior}
 // A raca do jogador fica em tags: "omomc_raca_<id>" e "omomc_transformado".
 
-import { world, system, Player, EntityDamageCause } from "@minecraft/server";
+import { world, system, Player, EntityDamageCause, PlayerPermissionLevel } from "@minecraft/server";
 import { ActionFormData, MessageFormData } from "@minecraft/server-ui";
 import { ESCALAS } from "./escalas.js";
 
@@ -37,6 +37,11 @@ function idRaca(p) {
 function racaDe(p) {
   const id = idRaca(p);
   return id ? racas.get(id) : undefined;
+}
+
+/** Raca com "permissao": "op" so pode ser pega por operadores (ex.: Deus). @param {Player} p @param {any} r */
+function permitida(p, r) {
+  return !r || r.permissao !== "op" || p.playerPermissionLevel === PlayerPermissionLevel.Operator;
 }
 
 /** @param {Player} p */
@@ -142,7 +147,10 @@ async function abrirMenu(p, tentativa = 0) {
   const lista = [...racas.values()];
   const atual = idRaca(p);
   const form = new ActionFormData().title("§5Escolha sua raca").body("§7One Mapas Official Mods Container\n§7Toque em uma raca para ver detalhes.");
-  for (const r of lista) form.button(`${r.cor}${r.nome}${r.id === atual ? " §a(atual)" : ""}\n§8${r.transformacao}`);
+  for (const r of lista) {
+    const op = r.permissao === "op" ? (permitida(p, r) ? " §b(op)" : " §4(somente operadores)") : "";
+    form.button(`${r.cor}${r.nome}${r.id === atual ? " §a(atual)" : ""}${op}\n§8${r.transformacao}`);
+  }
   if (atual) form.button("§cRemover minha raca");
   const res = await form.show(p);
   if (res.canceled) {
@@ -170,6 +178,7 @@ async function abrirMenu(p, tentativa = 0) {
     .show(p);
   if (conf.canceled || conf.selection !== 0) { system.run(() => abrirMenu(p)); return; }
   if (r.id === atual) { p.sendMessage(`§eVoce ja e ${r.nome}.`); return; }
+  if (!permitida(p, r)) { p.sendMessage(`§cSomente operadores podem pegar a raca ${r.nome}.`); return; }
   if (atual && !permitirTroca()) { p.sendMessage("§cNeste mundo a escolha de raca e permanente."); return; }
   definirRaca(p, r);
 }
@@ -272,9 +281,8 @@ world.afterEvents.entityHurt.subscribe((ev) => {
 // Voo (fada, vampiro morcego...): segurar PULAR sobe, AGACHAR desce, solto = planar.
 system.runInterval(() => {
   for (const p of world.getAllPlayers()) {
-    if (!transformado(p)) continue;
     const r = racaDe(p);
-    if (!r || !Array.isArray(r.voa) || !r.voa[1]) continue;
+    if (!r || !Array.isArray(r.voa) || !r.voa[transformado(p) ? 1 : 0]) continue;
     if (p.isJumping) {
       p.addEffect("levitation", 6, { amplifier: 3, showParticles: false });
     } else if (!p.isOnGround) {
@@ -284,6 +292,17 @@ system.runInterval(() => {
     }
   }
 }, 2);
+
+// Quem perdeu o cargo de operador perde a raca restrita (ex.: Deus).
+system.runInterval(() => {
+  for (const p of world.getAllPlayers()) {
+    const r = racaDe(p);
+    if (r && !permitida(p, r)) {
+      p.sendMessage(`§cVoce perdeu a permissao para ser ${r.nome}.`);
+      definirRaca(p, undefined);
+    }
+  }
+}, 100);
 
 // Pede registro aos mods (cobre qualquer ordem de carregamento dos packs).
 system.run(() => enviar("omomc:pedir_registro", {}));

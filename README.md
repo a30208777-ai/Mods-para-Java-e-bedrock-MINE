@@ -1,6 +1,6 @@
 # Mods One Mapas — Java e Bedrock
 
-Seis mods de raças com transformação para Minecraft **Java** (servidor Paper 26.3) e **Bedrock** (Add-ons 1.26.30+),
+Sete mods de raças (6 raças + o Deus, só para operadores) com transformação para Minecraft **Java** (servidor Paper 26.3) e **Bedrock** (Add-ons 1.26.30+),
 todos interligados pelo mod-núcleo **One Mapas Official Mods Container**.
 
 | Mod | Transformação | Forma normal | Forma transformada | Fraqueza / Inimigo |
@@ -11,6 +11,7 @@ todos interligados pelo mod-núcleo **One Mapas Official Mods Container**.
 | ✨ **Fada** | Forma Alada | minúscula (0.5×), veloz, sem dano de queda | 0.3×, **voa**, pó de fada que cura jogadores perto | ferro frio (Java) · inimigo: Orc |
 | 🏹 **Elfo** | Graça Élfica | alto, ágil, flechas mais fortes | invisível, muito rápido, salto alto, flechas com dano dobrado | inimigo: Orc |
 | 🪓 **Orc** | Fúria Orc | grande (1.15×), mais vida e dano, machados +20% | gigante (1.45×), **rugido** que fere e empurra todos em volta, força enorme | inimigos: Elfo e Anão |
+| 👑 **Deus** *(somente operadores)* | Forma Divina | **todos os poderes das raças**: sempre voa, regenera, força, velocidade, pressa, roubo de vida, mordida, flechas fortes, minério em dobro, +10 corações | gigante (1.6×), rugido com raios, aura que cura aliados, +20 corações | **sem fraquezas** (imune a queda, fogo, sol, prata, estaca) · inimigo de todas as raças |
 
 **Rivalidades (interligação):** atacar uma raça inimiga causa **+25% de dano**.
 
@@ -35,6 +36,7 @@ Arquivos na pasta [`downloads/`](downloads): `OneMapasOfficialModsContainer-1.0.
 - **Agachar + F** (trocar de mão) — transformar / voltar ao normal. Ou `/raca transformar`.
 - `/raca info`, `/raca lista`, `/raca remover`.
 - Admin: `/raca definir <jogador> <raça|nenhuma>` (permissão `onemapas.admin`).
+- **Deus:** só quem é operador (`/op`) ou tem a permissão `onemapas.raca.deus` consegue pegar. Quem perde o op perde a raça.
 - `plugins/OneMapasContainer/config.yml`: trocar de raça permitido, tempo de espera, multiplicador de rivalidade.
 
 **Compilar:** `cd java && mvn package` (Java 25) → jars em `java/dist/`.
@@ -50,7 +52,8 @@ Arquivos na pasta [`downloads/`](downloads):
 
 **Como jogar**
 - Ao entrar você recebe o **Grimório das Raças** (escolher raça) e o **Amuleto de Transformação** (usar = transformar/voltar).
-- Voo (Fada / Vampiro-morcego): **segure pular** para subir, **agache** para descer, solte para planar.
+- **Deus:** só aparece liberado para operadores do mundo; quem perde o cargo de operador perde a raça.
+- Voo (Fada, Vampiro-morcego e Deus): **segure pular** para subir, **agache** para descer, solte para planar.
 - Comandos (com cheats): `/scriptevent omomc:menu`, `/scriptevent omomc:transformar`, `/scriptevent omomc:lista`, `/scriptevent omomc:permanente true|false`.
 
 **Gerar os arquivos:** `./bedrock/build.sh` → `dist/bedrock/`.
@@ -58,15 +61,15 @@ Arquivos na pasta [`downloads/`](downloads):
 ---
 
 ## Para criar um novo mod de raça
-**Java:** dependa do Container (`depend: [OneMapasContainer]`), estenda `br.onemapas.container.api.Raca` e chame
+**Java:** dependa do Container (`depend: [OneMapasContainer]`), estenda `br.onemapas.container.api.Raca` (sobrescreva `permissao()` para restringir a raça) e chame
 `OneMapasContainer.api().registrar(this, new MinhaRaca())`. Eventos: `RacaDefinidaEvent`, `TransformacaoEvent`.
 
 **Bedrock:** declare o Container como dependência no `manifest.json`, copie `bedrock/tools/omomc.js` e chame
-`registrar({id, nome, cor, transformacao, descricao, escala:[normal,transf], voa:[normal,transf], inimigos, soNoite}, {tick, aoTransformar, aoDestransformar})`.
+`registrar({id, nome, cor, transformacao, descricao, escala:[normal,transf], voa:[normal,transf], inimigos, soNoite, permissao:"op"}, {tick, aoTransformar, aoDestransformar})`.
 
 ## Fontes consultadas
 - PaperMC — API oficial `io.papermc.paper:paper-api` 26.3 (repo.papermc.io); o código Java foi compilado contra ela
 - Mojang — `bedrock-samples` (player.json, IDs de partículas e sons oficiais) em github.com/Mojang/bedrock-samples
-- npm — tipos oficiais `@minecraft/server` 2.0.0 e `@minecraft/server-ui` 2.0.0 (os scripts foram verificados com TypeScript contra eles)
+- npm — tipos oficiais `@minecraft/server` 2.1.0 e `@minecraft/server-ui` 2.0.0 (os scripts foram verificados com TypeScript contra eles)
 
 > Ainda não testado dentro do jogo (servidor Paper e Bedrock não puderam ser baixados neste ambiente). Relate bugs nas Issues.
