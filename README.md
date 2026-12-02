@@ -22,6 +22,7 @@ Sempre atualize **o Container e as raças juntos**, na mesma versão.
 
 | Versão | Mudanças |
 |---|---|
+| 1.3.0 | Novo mod **Terror** (Java e Bedrock) |
 | 1.2.1 | **Correção:** plugins agora carregam em servidores **Paper 1.21 a 26.3** (antes só 26.3); atributos e sons pelo nome |
 | 1.2.0 | Java: **Grimório das Raças** e **Amuleto de Transformação** (funcionam no celular/Bedrock); Agachar + F sem raça abre o menu; `/raca itens` |
 | 1.1.0 | Raça **Deus** (só operadores); o Container passa a aceitar raças restritas; Bedrock usa `@minecraft/server` 2.1.0 |
@@ -29,6 +30,33 @@ Sempre atualize **o Container e as raças juntos**, na mesma versão.
 
 Para lançar uma nova versão: `python3 versao.py patch|minor|major` (ou `python3 versao.py 1.4.2`).
 Esse comando sobe a versão em tudo, compila e atualiza a pasta `downloads/`.
+
+## 👁️ Mod de Terror (One Mapas - Terror)
+Um mod de **medo**: quanto mais escuro, mais fundo na caverna, mais tarde da noite e mais sozinho você estiver, mais o **Medo** sobe.
+Aparece uma barra de Medo (no topo no Java, na barra de ações no Bedrock). Luz, companhia e dormir acalmam.
+
+| Medo | O que pode acontecer |
+|---|---|
+| 25%+ | sons atrás de você (porta, baú, caverna, passos se aproximando) |
+| 40%+ | sussurros no chat |
+| 50%+ | a tela escurece por alguns segundos |
+| 60%+ | **o Vulto**: uma figura alta e escura parada ao longe, olhando para você. Some quando você olha para ele ou chega perto |
+| 75%+ | batida de coração |
+
+**Feito para nunca bugar o jogo:**
+- **Não** quebra nem coloca blocos, **não** tira itens, **não** causa dano, **não** expulsa ninguém.
+- Roda a cada 2 segundos, com um susto a cada 20–45 s no máximo. Só existe **1 Vulto por jogador**, e ele some em até 12 s. No Bedrock ainda há um timer próprio de 15 s, que o apaga mesmo se o script parar.
+- O Vulto não tem inteligência: não anda, não ataca, não pega blocos e não leva dano. No Java, só quem está com medo enxerga ele.
+- Os erros são ignorados com segurança (só aparecem no log) e o jogo continua. Vultos que sobrarem são apagados ao abrir o mundo ou reiniciar o servidor.
+- Modo criativo e espectador nunca sentem medo.
+
+**Raças (interligação com o Container):** Deus não sente medo; Vampiro e Lobisomem sentem metade; Orc 70%; Anão 80%; Fada 120%.
+
+**Comandos:**
+- Java: `/terror off` / `/terror on` / `/terror` (status). Admin: `/terror intensidade 0-3` (0 desliga). Mais opções no `config.yml`.
+- Bedrock (com cheats): `/scriptevent omomc:terror off|on|status` e `/scriptevent omomc:terror_intensidade 0-3`.
+
+Arquivos: `OneMapas-Terror-<versão>.jar` (Java) e `OneMapas-Terror-<versão>.mcaddon` (Bedrock). Ambos precisam do Container.
 
 ## ⚠️ Obrigatório: One Mapas Official Mods Container
 Nenhum mod de raça funciona sozinho. O Container é quem:

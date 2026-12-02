@@ -1,0 +1,15 @@
+name: OneMapasTerror
+version: '${project.version}'
+main: br.onemapas.terror.TerrorPlugin
+api-version: '1.21'
+description: Mod de terror One Mapas - medo, sons, sussurros e o Vulto. Nao altera o mundo nem causa dano. Requer o One Mapas Official Mods Container.
+authors: [One Mapas]
+depend: [OneMapasContainer]
+commands:
+  terror:
+    description: Liga/desliga o terror para voce, ou ajusta a intensidade (admin).
+    usage: /terror [on|off|status|intensidade <0-3>]
+permissions:
+  onemapas.terror.admin:
+    description: Ajustar a intensidade do terror no servidor.
+    default: op

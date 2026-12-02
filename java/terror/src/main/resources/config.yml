@@ -1,0 +1,9 @@
+# One Mapas - Terror
+# Liga/desliga o mod inteiro.
+ativado: true
+# Intensidade: 0 = desligado, 1 = normal, 2 = forte, 3 = extremo.
+intensidade: 1.0
+# Mostrar a barra de "Medo" no topo da tela.
+mostrar-barra: true
+# Permitir a aparicao do Vulto (some sozinho em ate 12 segundos; so quem esta com medo ve).
+vulto: true

@@ -6,7 +6,7 @@
   <parent>
     <groupId>br.onemapas</groupId>
     <artifactId>onemapas-mods</artifactId>
-    <version>1.2.1</version>
+    <version>1.3.0</version>
   </parent>
   <artifactId>anao</artifactId>
   <properties>
