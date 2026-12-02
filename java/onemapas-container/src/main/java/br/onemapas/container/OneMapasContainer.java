@@ -15,6 +15,7 @@ import br.onemapas.container.api.Raca;
 import br.onemapas.container.api.eventos.RacaDefinidaEvent;
 import br.onemapas.container.api.eventos.TransformacaoEvent;
 import br.onemapas.container.interno.ComandoRaca;
+import br.onemapas.container.interno.ItensRaca;
 import br.onemapas.container.interno.MenuRacas;
 import br.onemapas.container.interno.Ouvintes;
 import net.kyori.adventure.text.Component;
@@ -47,6 +48,7 @@ public final class OneMapasContainer extends JavaPlugin implements OneMapasApi {
     private final Map<String, Plugin> donos = new HashMap<>();
     private final Map<UUID, Long> cooldowns = new HashMap<>();
 
+    private ItensRaca itens;
     private NamespacedKey chaveRaca;
     private NamespacedKey chaveTransformado;
     private NamespacedKey chaveModificador;
@@ -72,6 +74,8 @@ public final class OneMapasContainer extends JavaPlugin implements OneMapasApi {
         Ouvintes ouvintes = new Ouvintes(this);
         getServer().getPluginManager().registerEvents(ouvintes, this);
         getServer().getPluginManager().registerEvents(new MenuRacas.Ouvinte(this), this);
+        itens = new ItensRaca(this);
+        getServer().getPluginManager().registerEvents(itens, this);
 
         PluginCommand cmd = getCommand("raca");
         if (cmd != null) {
@@ -163,7 +167,7 @@ public final class OneMapasContainer extends JavaPlugin implements OneMapasApi {
             p.getPersistentDataContainer().set(chaveRaca, PersistentDataType.STRING, nova.id());
             p.sendMessage(Component.text("Agora voce e um(a) ", NamedTextColor.GOLD)
                     .append(Component.text(nova.nome(), nova.cor()))
-                    .append(Component.text("! Agache + F (trocar de mao) para: " + nova.nomeTransformacao(), NamedTextColor.GOLD)));
+                    .append(Component.text("! Use o Amuleto de Transformacao (ou Agache + F) para: " + nova.nomeTransformacao(), NamedTextColor.GOLD)));
             p.getWorld().playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1f);
             p.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, p.getLocation().add(0, 1, 0), 40, 0.4, 0.8, 0.4, 0.2);
         }
@@ -284,6 +288,8 @@ public final class OneMapasContainer extends JavaPlugin implements OneMapasApi {
     }
 
     public Plugin donoDe(String id) { return donos.get(id); }
+
+    public ItensRaca itens() { return itens; }
 
     public void limparCooldown(UUID id) { cooldowns.remove(id); }
 }

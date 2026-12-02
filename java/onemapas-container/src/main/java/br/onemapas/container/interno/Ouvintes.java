@@ -61,13 +61,17 @@ public final class Ouvintes implements Listener {
         pl.getServer().getScheduler().runTask(pl, () -> pl.aplicarAtributos(e.getPlayer()));
     }
 
-    /** Agachado + F (trocar de mao) = transformar. */
+    /** Agachado + F (trocar de mao): sem raca = abre o menu para escolher; com raca = transformar. */
     @EventHandler(ignoreCancelled = true)
     public void aoTrocarMao(PlayerSwapHandItemsEvent e) {
         Player p = e.getPlayer();
-        if (!p.isSneaking() || pl.racaDe(p).isEmpty()) return;
+        if (!p.isSneaking()) return;
         e.setCancelled(true);
-        pl.transformar(p, !pl.transformado(p), false);
+        if (pl.racaDe(p).isEmpty()) {
+            MenuRacas.abrir(pl, p);
+        } else {
+            pl.transformar(p, !pl.transformado(p), false);
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

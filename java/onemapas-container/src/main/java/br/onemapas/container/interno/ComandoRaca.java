@@ -95,6 +95,7 @@ public final class ComandoRaca implements TabExecutor {
         }
         switch (sub) {
             case "menu" -> MenuRacas.abrir(pl, p);
+            case "itens" -> pl.itens().entregar(p);
             case "escolher" -> {
                 if (a.length < 2) MenuRacas.abrir(pl, p);
                 else escolher(pl, p, a[1]);
@@ -123,7 +124,7 @@ public final class ComandoRaca implements TabExecutor {
                     pl.definirRaca(p, null);
                 }
             }
-            default -> p.sendMessage(Component.text("/raca [menu|escolher <raca>|transformar|info|lista|remover]", NamedTextColor.YELLOW));
+            default -> p.sendMessage(Component.text("/raca [menu|escolher <raca>|transformar|itens|info|lista|remover]", NamedTextColor.YELLOW));
         }
         return true;
     }
@@ -132,7 +133,7 @@ public final class ComandoRaca implements TabExecutor {
     public List<String> onTabComplete(@NotNull CommandSender s, @NotNull Command c, @NotNull String l, String @NotNull [] a) {
         List<String> r = new ArrayList<>();
         if (a.length == 1) {
-            for (String x : List.of("menu", "escolher", "transformar", "info", "lista", "remover", "definir")) {
+            for (String x : List.of("menu", "escolher", "transformar", "itens", "info", "lista", "remover", "definir")) {
                 if (x.startsWith(a[0].toLowerCase())) r.add(x);
             }
         } else if (a.length == 2 && a[0].equalsIgnoreCase("escolher")) {

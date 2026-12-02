@@ -5,5 +5,7 @@ permitir-trocar-raca: true
 cooldown-transformacao: 5
 # Multiplicador de dano quando uma raca ataca uma raca inimiga (ex.: vampiro x lobisomem).
 multiplicador-rivalidade: 1.25
+# Dar o Grimorio das Racas e o Amuleto de Transformacao na primeira entrada de cada jogador.
+dar-itens-ao-entrar: true
 # Abrir o menu de racas automaticamente para quem entra sem raca.
 abrir-menu-ao-entrar: true
