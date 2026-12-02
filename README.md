@@ -24,7 +24,7 @@ Nenhum mod de raça funciona sozinho. O Container é quem:
 ---
 
 ## Java (Paper 26.3)
-Arquivos em a pasta [`downloads/`](downloads): `OneMapasOfficialModsContainer-1.0.0.jar` + os mods que quiser (`OneMapas-Lobisomem-1.0.0.jar`, …).
+Arquivos na pasta [`downloads/`](downloads): `OneMapasOfficialModsContainer-1.0.0.jar` + os mods que quiser (`OneMapas-Lobisomem-1.0.0.jar`, …).
 
 1. Servidor **Paper 26.3** com **Java 25**.
 2. Coloque o Container e os mods de raça na pasta `plugins/` e reinicie.
@@ -40,7 +40,7 @@ Arquivos em a pasta [`downloads/`](downloads): `OneMapasOfficialModsContainer-1.
 **Compilar:** `cd java && mvn package` (Java 25) → jars em `java/dist/`.
 
 ## Bedrock (Add-ons, 1.26.30+)
-Arquivos em a pasta [`downloads/`](downloads):
+Arquivos na pasta [`downloads/`](downloads):
 - `OneMapas-TODOS.mcaddon` — tudo de uma vez (mais fácil), **ou**
 - `OneMapasOfficialModsContainer.mcaddon` + os `.mcpack` das raças que quiser.
 
