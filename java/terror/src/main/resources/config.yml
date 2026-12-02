@@ -1,0 +1,18 @@
+# One Mapas - Terror
+# Liga/desliga o mod inteiro.
+ativado: true
+# Intensidade: 0 = desligado, 1 = normal, 2 = forte, 3 = extremo.
+intensidade: 1.0
+# Mostrar a barra de "Medo" no topo da tela.
+mostrar-barra: true
+# O Vulto: aparece com medo de 60%+, persegue, ataca e mexe no mundo.
+vulto: true
+# Quanto tempo o Vulto fica (segundos). Ele tambem some se o medo baixar (luz, amigos, dormir).
+vulto-duracao-segundos: 90
+vulto-vida: 60
+vulto-dano: 6
+# O Vulto pode mexer no mundo: apagar tochas, abrir portas e baus, quebrar blocos, por placas e teias.
+# (false = ele so persegue, ataca, atira e mexe no seu inventario)
+vulto-mexe-no-mundo: true
+# Maximo de mudancas no mundo por aparicao (protege contra estragos grandes e lag).
+limite-acoes-mundo: 25

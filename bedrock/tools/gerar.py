@@ -122,9 +122,33 @@ for rid, (nome, desc) in RACAS.items():
     })
 print("ok")
 
+# ---------- Terror (BP + RP) ----------
+TERROR_BP, TERROR_RP = u("terror_bp"), u("terror_rp")
+escrever("Terror_BP/manifest.json", {
+    "format_version": 2,
+    "header": {"name": "One Mapas - Terror",
+               "description": "Medo, sons, sussurros e o Vulto. Nao altera o mundo nem causa dano. Requer One Mapas Official Mods Container.",
+               "uuid": TERROR_BP, "version": VERSAO, "min_engine_version": MIN_ENGINE},
+    "modules": [
+        {"type": "data", "uuid": u("terror_bp_data"), "version": VERSAO},
+        {"type": "script", "language": "javascript", "uuid": u("terror_bp_script"), "version": VERSAO, "entry": "scripts/main.js"}],
+    "dependencies": [
+        {"uuid": CORE_BP, "version": VERSAO},
+        {"uuid": TERROR_RP, "version": VERSAO},
+        {"module_name": "@minecraft/server", "version": "2.3.0"}],
+    "metadata": {"authors": ["One Mapas"]}
+})
+escrever("Terror_RP/manifest.json", {
+    "format_version": 2,
+    "header": {"name": "One Mapas - Terror (Recursos)", "description": "Visual do Vulto.",
+               "uuid": TERROR_RP, "version": VERSAO, "min_engine_version": MIN_ENGINE},
+    "modules": [{"type": "resources", "uuid": u("terror_rp_res"), "version": VERSAO}],
+    "dependencies": [{"uuid": TERROR_BP, "version": VERSAO}],
+})
+
 # copia a biblioteca comum para cada mod de raca
 with open(os.path.join(os.path.dirname(__file__), "omomc.js"), encoding="utf-8") as f:
     lib = f.read()
-for rid, (nome, _) in RACAS.items():
+for rid, (nome, _) in list(RACAS.items()) + [("terror", ("Terror", ""))]:
     escrever("%s_BP/scripts/omomc.js" % nome, "// COPIA de bedrock/tools/omomc.js - edite la e rode tools/gerar.py\n" + lib)
 print("lib copiada")

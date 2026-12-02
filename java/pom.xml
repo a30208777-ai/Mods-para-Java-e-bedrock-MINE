@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>br.onemapas</groupId>
   <artifactId>onemapas-mods</artifactId>
-  <version>1.2.1</version>
+  <version>1.4.0</version>
   <packaging>pom</packaging>
   <name>One Mapas Official Mods</name>
 
@@ -18,6 +18,7 @@
     <module>elfo</module>
     <module>orc</module>
     <module>deus</module>
+    <module>terror</module>
   </modules>
 
   <properties>

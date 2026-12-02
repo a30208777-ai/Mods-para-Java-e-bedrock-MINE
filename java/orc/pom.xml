@@ -6,7 +6,7 @@
   <parent>
     <groupId>br.onemapas</groupId>
     <artifactId>onemapas-mods</artifactId>
-    <version>1.2.1</version>
+    <version>1.4.0</version>
   </parent>
   <artifactId>orc</artifactId>
   <properties>
