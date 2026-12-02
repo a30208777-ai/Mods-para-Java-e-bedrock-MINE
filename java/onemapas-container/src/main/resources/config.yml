@@ -1,0 +1,9 @@
+# One Mapas Official Mods Container
+# Permite o jogador trocar de raca depois de escolher (false = escolha permanente; admin ainda pode trocar).
+permitir-trocar-raca: true
+# Segundos de espera entre transformacoes.
+cooldown-transformacao: 5
+# Multiplicador de dano quando uma raca ataca uma raca inimiga (ex.: vampiro x lobisomem).
+multiplicador-rivalidade: 1.25
+# Abrir o menu de racas automaticamente para quem entra sem raca.
+abrir-menu-ao-entrar: true

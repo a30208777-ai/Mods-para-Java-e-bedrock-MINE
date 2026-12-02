@@ -1,2 +1,72 @@
-# Mods-para-Java-e-bedrock-MINE
-Mods para Minecraft Java e bedrock 
+# Mods One Mapas — Java e Bedrock
+
+Seis mods de raças com transformação para Minecraft **Java** (servidor Paper 26.3) e **Bedrock** (Add-ons 1.26.30+),
+todos interligados pelo mod-núcleo **One Mapas Official Mods Container**.
+
+| Mod | Transformação | Forma normal | Forma transformada | Fraqueza / Inimigo |
+|---|---|---|---|---|
+| 🐺 **Lobisomem** | Forma de Lobo | visão noturna à noite | maior (1.3×), força, velocidade, salto, regeneração, mordida que sangra, fome acelerada. **Só à noite; lua cheia força a transformação; volta ao amanhecer** | armas de **ouro** ("prata") dão dano 2× · inimigo: Vampiro |
+| 🦇 **Vampiro** | Forma de Morcego | rouba vida ao atacar, forte à noite, queima ao sol sem capacete | minúsculo (0.35×), **voa**, mais rápido, roubo de vida 50% | sol, armas de **madeira** (estaca) dão dano 2× · inimigo: Lobisomem |
+| ⛏️ **Anão** | Fúria da Montanha | baixinho (0.72×), mais vida, minera rápido, vê no subterrâneo, 25% de minério em dobro | pele de pedra (armadura/resistência), força, pressa III, 50% de minério em dobro | inimigo: Orc |
+| ✨ **Fada** | Forma Alada | minúscula (0.5×), veloz, sem dano de queda | 0.3×, **voa**, pó de fada que cura jogadores perto | ferro frio (Java) · inimigo: Orc |
+| 🏹 **Elfo** | Graça Élfica | alto, ágil, flechas mais fortes | invisível, muito rápido, salto alto, flechas com dano dobrado | inimigo: Orc |
+| 🪓 **Orc** | Fúria Orc | grande (1.15×), mais vida e dano, machados +20% | gigante (1.45×), **rugido** que fere e empurra todos em volta, força enorme | inimigos: Elfo e Anão |
+
+**Rivalidades (interligação):** atacar uma raça inimiga causa **+25% de dano**.
+
+## ⚠️ Obrigatório: One Mapas Official Mods Container
+Nenhum mod de raça funciona sozinho. O Container é quem:
+- guarda a raça de cada jogador e abre o **menu de escolha**;
+- faz a **transformação** (tempo de espera, título na tela, partículas);
+- muda o **tamanho** do jogador, libera o **voo** e aplica as **rivalidades**;
+- oferece a API que os 6 mods usam para conversar entre si.
+
+---
+
+## Java (Paper 26.3)
+Arquivos na pasta [`downloads/`](downloads): `OneMapasOfficialModsContainer-1.0.0.jar` + os mods que quiser (`OneMapas-Lobisomem-1.0.0.jar`, …).
+
+1. Servidor **Paper 26.3** com **Java 25**.
+2. Coloque o Container e os mods de raça na pasta `plugins/` e reinicie.
+3. Funciona com o cliente Java normal (sem instalar nada no PC dos jogadores).
+
+**Como jogar**
+- `/raca` — abre o menu para escolher a raça.
+- **Agachar + F** (trocar de mão) — transformar / voltar ao normal. Ou `/raca transformar`.
+- `/raca info`, `/raca lista`, `/raca remover`.
+- Admin: `/raca definir <jogador> <raça|nenhuma>` (permissão `onemapas.admin`).
+- `plugins/OneMapasContainer/config.yml`: trocar de raça permitido, tempo de espera, multiplicador de rivalidade.
+
+**Compilar:** `cd java && mvn package` (Java 25) → jars em `java/dist/`.
+
+## Bedrock (Add-ons, 1.26.30+)
+Arquivos na pasta [`downloads/`](downloads):
+- `OneMapas-TODOS.mcaddon` — tudo de uma vez (mais fácil), **ou**
+- `OneMapasOfficialModsContainer.mcaddon` + os `.mcpack` das raças que quiser.
+
+1. Abra o arquivo no celular/PC → o Minecraft importa sozinho.
+2. Nas configurações do mundo, ative em **Pacotes de comportamento** o Container **e** os mods de raça (o pacote de recursos do Container entra junto).
+3. O Container sobrescreve o `player.json` (para mudar o tamanho). Não use junto com outro add-on que também altere o jogador.
+
+**Como jogar**
+- Ao entrar você recebe o **Grimório das Raças** (escolher raça) e o **Amuleto de Transformação** (usar = transformar/voltar).
+- Voo (Fada / Vampiro-morcego): **segure pular** para subir, **agache** para descer, solte para planar.
+- Comandos (com cheats): `/scriptevent omomc:menu`, `/scriptevent omomc:transformar`, `/scriptevent omomc:lista`, `/scriptevent omomc:permanente true|false`.
+
+**Gerar os arquivos:** `./bedrock/build.sh` → `dist/bedrock/`.
+
+---
+
+## Para criar um novo mod de raça
+**Java:** dependa do Container (`depend: [OneMapasContainer]`), estenda `br.onemapas.container.api.Raca` e chame
+`OneMapasContainer.api().registrar(this, new MinhaRaca())`. Eventos: `RacaDefinidaEvent`, `TransformacaoEvent`.
+
+**Bedrock:** declare o Container como dependência no `manifest.json`, copie `bedrock/tools/omomc.js` e chame
+`registrar({id, nome, cor, transformacao, descricao, escala:[normal,transf], voa:[normal,transf], inimigos, soNoite}, {tick, aoTransformar, aoDestransformar})`.
+
+## Fontes consultadas
+- PaperMC — API oficial `io.papermc.paper:paper-api` 26.3 (repo.papermc.io); o código Java foi compilado contra ela
+- Mojang — `bedrock-samples` (player.json, IDs de partículas e sons oficiais) em github.com/Mojang/bedrock-samples
+- npm — tipos oficiais `@minecraft/server` 2.0.0 e `@minecraft/server-ui` 2.0.0 (os scripts foram verificados com TypeScript contra eles)
+
+> Ainda não testado dentro do jogo (servidor Paper e Bedrock não puderam ser baixados neste ambiente). Relate bugs nas Issues.

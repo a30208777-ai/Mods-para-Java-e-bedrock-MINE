@@ -1,0 +1,4 @@
+dist/
+java/dist/
+**/target/
+node_modules/

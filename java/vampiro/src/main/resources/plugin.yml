@@ -1,0 +1,7 @@
+name: OneMapasVampiro
+version: '${project.version}'
+main: br.onemapas.vampiro.VampiroPlugin
+api-version: '26.3'
+description: Raca Vampiro com forma de morcego, roubo de vida e fraqueza ao sol. Requer o One Mapas Official Mods Container.
+authors: [One Mapas]
+depend: [OneMapasContainer]
