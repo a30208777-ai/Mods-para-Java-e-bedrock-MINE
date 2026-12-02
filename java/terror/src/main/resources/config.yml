@@ -5,5 +5,14 @@ ativado: true
 intensidade: 1.0
 # Mostrar a barra de "Medo" no topo da tela.
 mostrar-barra: true
-# Permitir a aparicao do Vulto (some sozinho em ate 12 segundos; so quem esta com medo ve).
+# O Vulto: aparece com medo de 60%+, persegue, ataca e mexe no mundo.
 vulto: true
+# Quanto tempo o Vulto fica (segundos). Ele tambem some se o medo baixar (luz, amigos, dormir).
+vulto-duracao-segundos: 90
+vulto-vida: 60
+vulto-dano: 6
+# O Vulto pode mexer no mundo: apagar tochas, abrir portas e baus, quebrar blocos, por placas e teias.
+# (false = ele so persegue, ataca, atira e mexe no seu inventario)
+vulto-mexe-no-mundo: true
+# Maximo de mudancas no mundo por aparicao (protege contra estragos grandes e lag).
+limite-acoes-mundo: 25

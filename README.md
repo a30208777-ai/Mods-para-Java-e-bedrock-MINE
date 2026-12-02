@@ -22,6 +22,7 @@ Sempre atualize **o Container e as raças juntos**, na mesma versão.
 
 | Versão | Mudanças |
 |---|---|
+| 1.4.0 | Terror: **o Vulto agora é ativo** — persegue, ataca e mexe no mundo (com limites) |
 | 1.3.0 | Novo mod **Terror** (Java e Bedrock) |
 | 1.2.1 | **Correção:** plugins agora carregam em servidores **Paper 1.21 a 26.3** (antes só 26.3); atributos e sons pelo nome |
 | 1.2.0 | Java: **Grimório das Raças** e **Amuleto de Transformação** (funcionam no celular/Bedrock); Agachar + F sem raça abre o menu; `/raca itens` |
@@ -40,15 +41,24 @@ Aparece uma barra de Medo (no topo no Java, na barra de ações no Bedrock). Luz
 | 25%+ | sons atrás de você (porta, baú, caverna, passos se aproximando) |
 | 40%+ | sussurros no chat |
 | 50%+ | a tela escurece por alguns segundos |
-| 60%+ | **o Vulto**: uma figura alta e escura parada ao longe, olhando para você. Some quando você olha para ele ou chega perto |
+| 60%+ | **o Vulto** chega (veja abaixo) |
 | 75%+ | batida de coração |
 
-**Feito para nunca bugar o jogo:**
-- **Não** quebra nem coloca blocos, **não** tira itens, **não** causa dano, **não** expulsa ninguém.
-- Roda a cada 2 segundos, com um susto a cada 20–45 s no máximo. Só existe **1 Vulto por jogador**, e ele some em até 12 s. No Bedrock ainda há um timer próprio de 15 s, que o apaga mesmo se o script parar.
-- O Vulto não tem inteligência: não anda, não ataca, não pega blocos e não leva dano. No Java, só quem está com medo enxerga ele.
-- Os erros são ignorados com segurança (só aparecem no log) e o jogo continua. Vultos que sobrarem são apagados ao abrir o mundo ou reiniciar o servidor.
+**O Vulto** (desde a 1.4.0) é uma criatura alta e escura que **pode fazer de tudo no mundo**:
+- persegue e **ataca** você, abre e quebra portas pelo caminho, e aparece **colado atrás de você**;
+- **apaga** tochas, lanternas, velas e fogueiras, **abre e fecha** portas, alçapões e portões, e mexe nos **baús**;
+- **quebra blocos** (vidros primeiro), deixa **placas** com mensagens ("ESTOU AQUI", "OLHE PARA TRÁS"…) e põe **teias** nos seus pés;
+- **atira flechas**, joga **cegueira ou lentidão**, **arranca o item da sua mão** (ele cai no chão) e **embaralha sua hotbar**;
+- fica até 90 s, ou até o medo baixar. Ele pode ser morto (60 de vida), e matar o Vulto zera o medo.
+
+**Feito para não travar nem fechar o jogo:**
+- **Nenhum item some:** o que ele quebra ou arranca cai no chão. Ele nunca mexe em blocos com inventário (baús, fornalhas…) nem em blocos inquebráveis (bedrock, portais, obsidiana…).
+- **Sem fogo e sem explosão.** Os raios são só som e visual.
+- **Ações limitadas:** uma a cada 2–5 s, e no máximo **25 mudanças no mundo por aparição**, sempre perto do jogador (raio de 8) e só em chunks carregados.
+- **Um Vulto por jogador.** No Bedrock ele ainda tem um timer próprio de 120 s, que o apaga mesmo se o script parar.
+- Os erros são ignorados com segurança (só aparecem no log), e Vultos que sobrarem são apagados ao abrir o mundo ou reiniciar o servidor.
 - Modo criativo e espectador nunca sentem medo.
+- **Só a parte que mexe no mundo** pode ser desligada: `vulto-mexe-no-mundo: false` no `config.yml` (Java) ou `/scriptevent omomc:vulto_mundo off` (Bedrock).
 
 **Raças (interligação com o Container):** Deus não sente medo; Vampiro e Lobisomem sentem metade; Orc 70%; Anão 80%; Fada 120%.
 

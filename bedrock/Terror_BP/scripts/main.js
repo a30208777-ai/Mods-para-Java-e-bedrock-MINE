@@ -1,21 +1,24 @@
 // One Mapas - Terror (requer One Mapas Official Mods Container)
 //
 // Regras de seguranca (para nunca "bugar" o jogo):
-// - NAO altera blocos, NAO tira itens, NAO causa dano.
-// - Roda a cada 2 segundos; no maximo 1 Vulto por jogador, que some em ate 12 s
-//   (e a propria entidade tem um timer de 15 s que a apaga mesmo se o script parar).
+// - Nenhum item e destruido (o que o Vulto quebra/arranca cai no chao); sem fogo/explosao.
+// - Roda a cada 2 segundos; no maximo 1 Vulto por jogador, que fica ate 90 s
+//   (e a propria entidade tem um timer de 120 s que a apaga mesmo se o script parar).
+// - O Vulto e ativo (ver vulto.js): persegue, ataca e mexe no mundo, com limite de mudancas.
+//   Desligar so a parte que mexe no mundo: /scriptevent omomc:vulto_mundo off
 // - Tudo dentro de try/catch: um erro so aparece no log de conteudo, o jogo segue.
 // - Vultos que sobrarem sao apagados ao abrir o mundo.
 // - Cada jogador desliga para si: /scriptevent omomc:terror off  (on / status)
 import { world, system, Player, GameMode } from "@minecraft/server";
 import { temRaca } from "./omomc.js";
+import { Vulto, atras as atrasV, chao as chaoV } from "./vulto.js";
 
 const TAG_OFF = "omomc_terror_off";
-const VULTO_TICKS = 240; // 12 s
+const VULTO_TICKS = 1800; // 90 s
 
 /** @type {Map<string, number>} */ const medo = new Map();
 /** @type {Map<string, number>} */ const proximo = new Map();
-/** @type {Map<string, {e: import("@minecraft/server").Entity, ate: number, nasceu: number}>} */ const vultos = new Map();
+/** @type {Map<string, Vulto>} */ const vultos = new Map();
 let avisou = false;
 
 const SUSSURROS = [
@@ -86,31 +89,21 @@ function escuridao(p) {
   somPara(p, "mob.warden.nearby_close", p.location, 0.8, 0.8);
 }
 
-/** Procura chao firme com 3 blocos de ar em cima, sem mexer em nada. */
-function chao(dim, x, y0, z) {
-  for (let dy = 4; dy >= -6; dy--) {
-    const y = Math.floor(y0) + dy;
-    try {
-      const piso = dim.getBlock({ x, y: y - 1, z });
-      const a = dim.getBlock({ x, y, z }), b = dim.getBlock({ x, y: y + 1, z }), c = dim.getBlock({ x, y: y + 2, z });
-      if (piso && a && b && c && piso.isSolid && a.isAir && b.isAir && c.isAir) return { x: x + 0.5, y, z: z + 0.5 };
-    } catch { }
-  }
-  return undefined;
-}
-
 function vulto(p) {
-  const alvo = atras(p, rnd(14, 18));
-  const lugar = chao(p.dimension, Math.floor(alvo.x), p.location.y, Math.floor(alvo.z));
+  const a = atrasV(p, rnd(14, 18));
+  const lugar = chaoV(p.dimension, a.x, p.location.y, a.z);
   if (!lugar) { somAtras(p); return; }
   const e = p.dimension.spawnEntity("omomc:vulto", lugar);
   e.addTag("omomc_vulto");
-  try {
-    const olho = p.getHeadLocation();
-    e.teleport(lugar, { facingLocation: olho });
-  } catch { }
-  vultos.set(p.id, { e, ate: system.currentTick + VULTO_TICKS, nasceu: system.currentTick });
-  somPara(p, "mob.endermen.stare", lugar, 0.4, 0.5);
+  try { e.teleport(lugar, { facingLocation: p.getHeadLocation() }); } catch { }
+  vultos.set(p.id, new Vulto(e, p, VULTO_TICKS));
+  somPara(p, "mob.endermen.stare", lugar, 0.6, 0.5);
+  p.sendMessage("§4§o...ele chegou...");
+}
+
+function mexeNoMundo() {
+  const v = world.getDynamicProperty("omomc:vulto_mundo");
+  return v === undefined ? true : v === true;
 }
 
 function apagar(e) {
@@ -165,29 +158,29 @@ system.runInterval(() => {
   }
 }, 40);
 
-// O Vulto some quando voce olha para ele, chega perto, ou depois de 12 s.
+// O Vulto age a cada 0,5 s; some quando o tempo acaba, o medo baixa ou o jogador sai.
 system.runInterval(() => {
   for (const [id, v] of vultos) {
-    try {
-      const p = world.getEntity(id);
-      let some = !(p instanceof Player) || !v.e.isValid || system.currentTick > v.ate || v.e.dimension.id !== p.dimension.id;
-      if (!some && p instanceof Player) {
-        const olho = p.getHeadLocation();
-        const dx = v.e.location.x - olho.x, dy = v.e.location.y + 2.4 - olho.y, dz = v.e.location.z - olho.z;
-        const dist = Math.hypot(dx, dy, dz) || 1;
-        const vd = p.getViewDirection();
-        const olhando = (vd.x * dx + vd.y * dy + vd.z * dz) / dist;
-        some = dist < 6 || (system.currentTick - v.nasceu > 20 && olhando > 0.97);
-        if (some) {
-          somPara(p, "mob.endermen.portal", v.e.location, 0.8, 0.5);
-          try { p.dimension.spawnParticle("minecraft:campfire_smoke_particle", { x: v.e.location.x, y: v.e.location.y + 1.5, z: v.e.location.z }); } catch { }
-          if (dist < 6) { try { p.onScreenDisplay.setTitle(" ", { subtitle: "§4...", fadeInDuration: 0, stayDuration: 20, fadeOutDuration: 10 }); } catch { } }
-        }
-      }
-      if (some) { apagar(v.e); vultos.delete(id); }
-    } catch (e) { apagar(v.e); vultos.delete(id); erro("vulto", e); }
+    let continua = false;
+    try { continua = v.passo(medo.get(id) ?? 0, mexeNoMundo()); } catch (e) { erro("vulto", e); }
+    if (!continua) {
+      try { if (v.e.isValid) v.e.dimension.spawnParticle("minecraft:campfire_smoke_particle", { x: v.e.location.x, y: v.e.location.y + 1.5, z: v.e.location.z }); } catch { }
+      apagar(v.e);
+      vultos.delete(id);
+    }
   }
 }, 10);
+
+// Matou o Vulto: o medo zera.
+world.afterEvents.entityDie.subscribe((ev) => {
+  const k = ev.damageSource.damagingEntity;
+  for (const [id, v] of vultos) {
+    if (v.e.id === ev.deadEntity.id) {
+      vultos.delete(id);
+      if (k instanceof Player) { medo.set(k.id, 0); k.sendMessage("§5Voce derrotou o Vulto... por enquanto."); }
+    }
+  }
+}, { entityTypes: ["omomc:vulto"] });
 
 // Ao abrir o mundo: apaga vultos que tenham sobrado.
 system.runTimeout(() => {
@@ -196,10 +189,6 @@ system.runTimeout(() => {
   }
 }, 20);
 
-// Garantia extra: se alguem acertar o Vulto, ele some.
-world.afterEvents.entityHitEntity.subscribe((ev) => {
-  if (ev.hitEntity.typeId === "omomc:vulto") apagar(ev.hitEntity);
-});
 
 world.afterEvents.playerLeave.subscribe((ev) => {
   const v = vultos.get(ev.playerId);
@@ -214,6 +203,12 @@ world.afterEvents.playerSpawn.subscribe((ev) => medo.set(ev.player.id, 0));
 // /scriptevent omomc:terror on|off|status   e   /scriptevent omomc:terror_intensidade 0..3
 system.afterEvents.scriptEventReceive.subscribe((ev) => {
   const p = ev.sourceEntity instanceof Player ? ev.sourceEntity : undefined;
+  if (ev.id === "omomc:vulto_mundo") {
+    const on = ev.message.trim().toLowerCase() !== "off";
+    world.setDynamicProperty("omomc:vulto_mundo", on);
+    world.sendMessage(on ? "§5[Terror] O Vulto pode mexer no mundo." : "§5[Terror] O Vulto nao mexe mais no mundo (so persegue e ataca).");
+    return;
+  }
   if (ev.id === "omomc:terror_intensidade") {
     const v = Math.max(0, Math.min(3, Number(ev.message.replace(",", ".")) || 0));
     world.setDynamicProperty("omomc:terror_intensidade", v);

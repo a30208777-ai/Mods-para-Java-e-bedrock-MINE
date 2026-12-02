@@ -29,6 +29,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityTargetEvent;
 import org.bukkit.event.player.PlayerBedEnterEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -52,17 +53,17 @@ import org.jetbrains.annotations.NotNull;
  */
 public final class TerrorPlugin extends JavaPlugin implements Listener {
 
-    private static final String TAG_VULTO = "omomc_vulto";
-    private static final long VULTO_MS = 12_000L;
+    private static final String TAG_VULTO = VultoAtivo.TAG;
 
     private final Map<UUID, Double> medo = new HashMap<>();
     private final Map<UUID, Long> proximoEvento = new HashMap<>();
     private final Map<UUID, BossBar> barras = new HashMap<>();
-    private final Map<UUID, Vulto> vultos = new HashMap<>();
+    private final Map<UUID, VultoAtivo> vultos = new HashMap<>();
+    private static TerrorPlugin instancia;
     private NamespacedKey chaveDesligado;
     private boolean avisouErro;
 
-    private record Vulto(Entity entidade, long expira, long nasceu) { }
+    static TerrorPlugin instancia() { return instancia; }
 
     private static final String[] SUSSURROS = {
             "...voce nao esta sozinho...",
@@ -82,6 +83,7 @@ public final class TerrorPlugin extends JavaPlugin implements Listener {
 
     @Override
     public void onEnable() {
+        instancia = this;
         saveDefaultConfig();
         chaveDesligado = new NamespacedKey(this, "terror_desligado");
         getServer().getPluginManager().registerEvents(this, this);
@@ -93,7 +95,7 @@ public final class TerrorPlugin extends JavaPlugin implements Listener {
 
     @Override
     public void onDisable() {
-        for (Vulto v : vultos.values()) remover(v.entidade());
+        for (VultoAtivo v : vultos.values()) remover(v.e);
         vultos.clear();
         limparVultosPerdidos();
         for (Map.Entry<UUID, BossBar> e : barras.entrySet()) {
@@ -227,7 +229,7 @@ public final class TerrorPlugin extends JavaPlugin implements Listener {
 
     // ---------------- sustos (todos so para o proprio jogador) ----------------
 
-    private Location atras(Player p, double dist) {
+    static Location atras(Player p, double dist) {
         Vector dir = p.getLocation().getDirection().setY(0);
         if (dir.lengthSquared() < 0.01) dir = new Vector(0, 0, 1);
         return p.getLocation().add(dir.normalize().multiply(-dist));
@@ -259,31 +261,16 @@ public final class TerrorPlugin extends JavaPlugin implements Listener {
     }
 
     private void vulto(Player p) {
-        Location base = atras(p, 14 + ThreadLocalRandom.current().nextInt(5));
-        Location lugar = chao(base);
+        Location lugar = chao(atras(p, 14 + ThreadLocalRandom.current().nextInt(5)));
         if (lugar == null) { somAtras(p); return; }
-        Vector olhar = p.getEyeLocation().toVector().subtract(lugar.toVector());
-        lugar.setDirection(olhar);
-        Enderman e = p.getWorld().spawn(lugar, Enderman.class, en -> {
-            en.addScoreboardTag(TAG_VULTO);
-            en.setAI(false);
-            en.setSilent(true);
-            en.setInvulnerable(true);
-            en.setPersistent(false);
-            en.setRemoveWhenFarAway(true);
-            en.setCanPickupItems(false);
-            en.setGravity(false);
-            en.setCollidable(false);
-        });
-        // so quem esta com medo ve o Vulto
-        for (Player o : Bukkit.getOnlinePlayers()) if (o != p) o.hideEntity(this, e);
-        long agora = System.currentTimeMillis();
-        vultos.put(p.getUniqueId(), new Vulto(e, agora + VULTO_MS, agora));
-        p.playSound(lugar, "entity.enderman.stare", 0.4f, 0.5f);
+        lugar.setDirection(p.getEyeLocation().toVector().subtract(lugar.toVector()));
+        vultos.put(p.getUniqueId(), VultoAtivo.criar(this, p, lugar));
+        p.playSound(lugar, "entity.enderman.stare", 0.6f, 0.5f);
+        p.sendMessage(Component.text("...ele chegou...", NamedTextColor.DARK_RED).decorate(TextDecoration.ITALIC));
     }
 
     /** Procura chao firme com 3 blocos de ar em cima (sem mexer em nada). */
-    private static Location chao(Location l) {
+    static Location chao(Location l) {
         World w = l.getWorld();
         int x = l.getBlockX(), z = l.getBlockZ();
         int y0 = l.getBlockY();
@@ -299,39 +286,28 @@ public final class TerrorPlugin extends JavaPlugin implements Listener {
         return null;
     }
 
-    /** O Vulto some quando voce olha para ele, chega perto, ou depois de 12 s. */
+    /** Move o Vulto e faz ele agir; some quando acaba o tempo, o medo baixa ou o jogador sai. */
     private void tickVultos() {
-        long agora = System.currentTimeMillis();
-        Iterator<Map.Entry<UUID, Vulto>> it = vultos.entrySet().iterator();
+        Iterator<Map.Entry<UUID, VultoAtivo>> it = vultos.entrySet().iterator();
         while (it.hasNext()) {
-            Map.Entry<UUID, Vulto> en = it.next();
-            Vulto v = en.getValue();
+            Map.Entry<UUID, VultoAtivo> en = it.next();
+            VultoAtivo v = en.getValue();
+            boolean continua;
             try {
-                Player p = Bukkit.getPlayer(en.getKey());
-                Entity e = v.entidade();
-                boolean some = p == null || !p.isOnline() || e == null || !e.isValid() || agora > v.expira()
-                        || e.getWorld() != p.getWorld();
-                if (!some) {
-                    Vector ate = e.getLocation().add(0, 2.4, 0).toVector().subtract(p.getEyeLocation().toVector());
-                    double dist = ate.length();
-                    double olhando = p.getEyeLocation().getDirection().normalize().dot(ate.normalize());
-                    some = dist < 6 || (agora - v.nasceu() > 1000 && olhando > 0.97);
-                    if (some) {
-                        p.spawnParticle(Particle.LARGE_SMOKE, e.getLocation().add(0, 1.5, 0), 25, 0.3, 0.8, 0.3, 0.02);
-                        p.playSound(e.getLocation(), "entity.enderman.teleport", 0.8f, 0.5f);
-                        if (dist < 6) {
-                            p.showTitle(Title.title(Component.text(""), Component.text("...", NamedTextColor.DARK_RED)));
-                        }
-                    }
-                }
-                if (some) {
-                    remover(e);
-                    it.remove();
-                }
+                continua = v.passo(this, medo.getOrDefault(en.getKey(), 0.0));
             } catch (Throwable t) {
-                remover(v.entidade());
-                it.remove();
                 erro("vulto", t);
+                continua = false;
+            }
+            if (!continua) {
+                try {
+                    if (v.e.isValid()) {
+                        v.e.getWorld().spawnParticle(Particle.LARGE_SMOKE, v.e.getLocation().add(0, 1.5, 0), 25, 0.3, 0.8, 0.3, 0.02);
+                        v.e.getWorld().playSound(v.e.getLocation(), "entity.enderman.teleport", 0.8f, 0.5f);
+                    }
+                } catch (Throwable ignorado) { }
+                remover(v.e);
+                it.remove();
             }
         }
     }
@@ -363,8 +339,8 @@ public final class TerrorPlugin extends JavaPlugin implements Listener {
     @EventHandler
     public void aoSair(PlayerQuitEvent e) {
         UUID id = e.getPlayer().getUniqueId();
-        Vulto v = vultos.remove(id);
-        if (v != null) remover(v.entidade());
+        VultoAtivo v = vultos.remove(id);
+        if (v != null) remover(v.e);
         barras.remove(id);
         medo.remove(id);
         proximoEvento.remove(id);
@@ -376,15 +352,35 @@ public final class TerrorPlugin extends JavaPlugin implements Listener {
     @EventHandler
     public void aoDeitar(PlayerBedEnterEvent e) { medo.put(e.getPlayer().getUniqueId(), 0.0); }
 
-    /** Garantias extras: o Vulto nunca ataca nem leva dano. */
+    /** O Vulto so persegue o jogador dele; ao morrer nao deixa itens. */
     @EventHandler(ignoreCancelled = true)
-    public void vultoNaoAtaca(EntityTargetEvent e) {
-        if (e.getEntity().getScoreboardTags().contains(TAG_VULTO)) e.setCancelled(true);
+    public void vultoAlvo(EntityTargetEvent e) {
+        if (!e.getEntity().getScoreboardTags().contains(TAG_VULTO)) return;
+        for (VultoAtivo v : vultos.values()) {
+            if (v.e == e.getEntity() && e.getTarget() != v.alvo) { e.setTarget(v.alvo); return; }
+        }
     }
 
+    @EventHandler
+    public void vultoMorreu(EntityDeathEvent e) {
+        if (!e.getEntity().getScoreboardTags().contains(TAG_VULTO)) return;
+        e.getDrops().clear();
+        e.setDroppedExp(10);
+        if (e.getEntity().getKiller() != null) {
+            Player k = e.getEntity().getKiller();
+            k.sendMessage(Component.text("Voce derrotou o Vulto... por enquanto.", NamedTextColor.DARK_PURPLE));
+            medo.put(k.getUniqueId(), 0.0);
+        }
+    }
+
+    /** O Vulto nao se machuca com agua/chuva (como um Enderman faria) nem com queda. */
     @EventHandler(ignoreCancelled = true)
-    public void vultoNaoApanha(EntityDamageEvent e) {
-        if (e.getEntity().getScoreboardTags().contains(TAG_VULTO)) e.setCancelled(true);
+    public void vultoResiste(EntityDamageEvent e) {
+        if (!e.getEntity().getScoreboardTags().contains(TAG_VULTO)) return;
+        switch (e.getCause()) {
+            case DROWNING, FALL, SUFFOCATION -> e.setCancelled(true);
+            default -> { }
+        }
     }
 
     // ---------------- comando ----------------
@@ -409,8 +405,8 @@ public final class TerrorPlugin extends JavaPlugin implements Listener {
         switch (sub) {
             case "off" -> {
                 p.getPersistentDataContainer().set(chaveDesligado, PersistentDataType.BYTE, (byte) 1);
-                Vulto v = vultos.remove(p.getUniqueId());
-                if (v != null) remover(v.entidade());
+                VultoAtivo v = vultos.remove(p.getUniqueId());
+                if (v != null) remover(v.e);
                 esconderBarra(p);
                 p.sendMessage(Component.text("Terror desligado para voce.", NamedTextColor.GRAY));
             }
