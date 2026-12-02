@@ -1,7 +1,7 @@
 name: OneMapasContainer
 version: '${project.version}'
 main: br.onemapas.container.OneMapasContainer
-api-version: '26.3'
+api-version: '1.21'
 description: One Mapas Official Mods Container - nucleo que interliga os mods de racas (Lobisomem, Vampiro, Anao, Fada, Elfo, Orc).
 authors: [One Mapas]
 commands:

@@ -1,7 +1,7 @@
 name: OneMapasFada
 version: '${project.version}'
 main: br.onemapas.fada.FadaPlugin
-api-version: '26.3'
+api-version: '1.21'
 description: Raca Fada com forma alada (voo), cura e tamanho minusculo. Requer o One Mapas Official Mods Container.
 authors: [One Mapas]
 depend: [OneMapasContainer]

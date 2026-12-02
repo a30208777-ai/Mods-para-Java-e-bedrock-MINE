@@ -7,8 +7,6 @@ import br.onemapas.container.api.Raca;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.Particle;
-import org.bukkit.Sound;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -36,10 +34,10 @@ public final class Elfo extends Raca {
     public double escala(boolean t) { return 1.08; }
 
     @Override
-    public Map<Attribute, Double> atributos(boolean t) {
-        if (!t) return Map.of(Attribute.MOVEMENT_SPEED, 0.015, Attribute.JUMP_STRENGTH, 0.08, Attribute.ENTITY_INTERACTION_RANGE, 0.5);
-        return Map.of(Attribute.MOVEMENT_SPEED, 0.05, Attribute.JUMP_STRENGTH, 0.2, Attribute.SAFE_FALL_DISTANCE, 8.0,
-                Attribute.SNEAKING_SPEED, 0.3);
+    public Map<String, Double> atributos(boolean t) {
+        if (!t) return Map.of("movement_speed", 0.015, "jump_strength", 0.08, "entity_interaction_range", 0.5);
+        return Map.of("movement_speed", 0.05, "jump_strength", 0.2, "safe_fall_distance", 8.0,
+                "sneaking_speed", 0.3);
     }
 
     @Override
@@ -47,7 +45,7 @@ public final class Elfo extends Raca {
 
     @Override
     public void aoTransformar(Player p) {
-        som(p, Sound.ENTITY_ILLUSIONER_MIRROR_MOVE, 1.5f, 1.2f);
+        som(p, "entity.illusioner.mirror_move", 1.5f, 1.2f);
         particulas(p, Particle.HAPPY_VILLAGER, 40);
         particulas(p, Particle.CHERRY_LEAVES, 30);
     }
@@ -55,7 +53,7 @@ public final class Elfo extends Raca {
     @Override
     public void aoDestransformar(Player p) {
         p.removePotionEffect(PotionEffectType.INVISIBILITY);
-        som(p, Sound.ENTITY_ILLUSIONER_CAST_SPELL, 1f, 1.2f);
+        som(p, "entity.illusioner.cast_spell", 1f, 1.2f);
     }
 
     @Override
@@ -73,7 +71,7 @@ public final class Elfo extends Raca {
         if (e.getProjectile() instanceof AbstractArrow flecha) {
             flecha.setDamage(flecha.getDamage() * (t ? 2.0 : 1.4));
             if (e.getForce() >= 0.95f) flecha.setCritical(true);
-            som(p, Sound.ENTITY_ALLAY_ITEM_THROWN, 0.6f, 1.5f);
+            som(p, "entity.allay.item_thrown", 0.6f, 1.5f);
         }
     }
 

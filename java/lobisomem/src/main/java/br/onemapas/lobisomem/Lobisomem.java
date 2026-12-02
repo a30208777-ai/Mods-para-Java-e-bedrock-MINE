@@ -8,8 +8,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.Particle;
-import org.bukkit.Sound;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -39,16 +37,16 @@ public final class Lobisomem extends Raca {
     public double escala(boolean t) { return t ? 1.3 : 1.0; }
 
     @Override
-    public Map<Attribute, Double> atributos(boolean t) {
-        if (!t) return Map.of(Attribute.MOVEMENT_SPEED, 0.005);
+    public Map<String, Double> atributos(boolean t) {
+        if (!t) return Map.of("movement_speed", 0.005);
         return Map.of(
-                Attribute.MAX_HEALTH, 10.0,
-                Attribute.ATTACK_DAMAGE, 5.0,
-                Attribute.MOVEMENT_SPEED, 0.04,
-                Attribute.JUMP_STRENGTH, 0.15,
-                Attribute.SAFE_FALL_DISTANCE, 6.0,
-                Attribute.KNOCKBACK_RESISTANCE, 0.3,
-                Attribute.STEP_HEIGHT, 0.5);
+                "max_health", 10.0,
+                "attack_damage", 5.0,
+                "movement_speed", 0.04,
+                "jump_strength", 0.15,
+                "safe_fall_distance", 6.0,
+                "knockback_resistance", 0.3,
+                "step_height", 0.5);
     }
 
     @Override
@@ -67,15 +65,15 @@ public final class Lobisomem extends Raca {
 
     @Override
     public void aoTransformar(Player p) {
-        som(p, Sound.ENTITY_WOLF_BIG_GROWL, 2f, 0.6f);
-        som(p, Sound.ENTITY_WOLF_ANGRY_GROWL, 2f, 0.5f);
+        som(p, "entity.wolf.growl", 2f, 0.6f);
+        som(p, "entity.wolf.growl", 2f, 0.5f);
         particulas(p, Particle.LARGE_SMOKE, 60);
         if (luaCheia(p)) p.sendMessage(Component.text("A lua cheia desperta a fera dentro de voce!", NamedTextColor.DARK_RED));
     }
 
     @Override
     public void aoDestransformar(Player p) {
-        som(p, Sound.ENTITY_WOLF_WHINE, 1f, 0.8f);
+        som(p, "entity.wolf.whine", 1f, 0.8f);
         particulas(p, Particle.SMOKE, 30);
     }
 
@@ -85,7 +83,7 @@ public final class Lobisomem extends Raca {
             efeito(p, PotionEffectType.NIGHT_VISION, 0);
             efeito(p, PotionEffectType.REGENERATION, 0);
             p.setExhaustion(p.getExhaustion() + 0.4f); // fome de lobo
-            if (Math.random() < 0.05) som(p, Sound.ENTITY_WOLF_BIG_GROWL, 1f, 0.7f);
+            if (Math.random() < 0.05) som(p, "entity.wolf.growl", 1f, 0.7f);
         } else if (ehNoite(p)) {
             efeito(p, PotionEffectType.NIGHT_VISION, 0); // sentidos agucados
         }

@@ -10,8 +10,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.Particle;
-import org.bukkit.Sound;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -48,31 +46,31 @@ public final class Deus extends Raca {
     public double escala(boolean t) { return t ? 1.6 : 1.0; }
 
     @Override
-    public Map<Attribute, Double> atributos(boolean t) {
+    public Map<String, Double> atributos(boolean t) {
         if (!t) {
             return Map.of(
-                    Attribute.MAX_HEALTH, 20.0,
-                    Attribute.ATTACK_DAMAGE, 4.0,
-                    Attribute.ARMOR, 8.0,
-                    Attribute.MOVEMENT_SPEED, 0.03,
-                    Attribute.FLYING_SPEED, 0.03,
-                    Attribute.JUMP_STRENGTH, 0.1,
-                    Attribute.BLOCK_BREAK_SPEED, 0.8,
-                    Attribute.KNOCKBACK_RESISTANCE, 0.5);
+                    "max_health", 20.0,
+                    "attack_damage", 4.0,
+                    "armor", 8.0,
+                    "movement_speed", 0.03,
+                    "flying_speed", 0.03,
+                    "jump_strength", 0.1,
+                    "block_break_speed", 0.8,
+                    "knockback_resistance", 0.5);
         }
         return Map.ofEntries(
-                Map.entry(Attribute.MAX_HEALTH, 40.0),
-                Map.entry(Attribute.ATTACK_DAMAGE, 10.0),
-                Map.entry(Attribute.ATTACK_KNOCKBACK, 1.0),
-                Map.entry(Attribute.ARMOR, 16.0),
-                Map.entry(Attribute.ARMOR_TOUGHNESS, 8.0),
-                Map.entry(Attribute.KNOCKBACK_RESISTANCE, 1.0),
-                Map.entry(Attribute.MOVEMENT_SPEED, 0.06),
-                Map.entry(Attribute.FLYING_SPEED, 0.06),
-                Map.entry(Attribute.STEP_HEIGHT, 1.0),
-                Map.entry(Attribute.BLOCK_BREAK_SPEED, 1.5),
-                Map.entry(Attribute.BLOCK_INTERACTION_RANGE, 2.0),
-                Map.entry(Attribute.ENTITY_INTERACTION_RANGE, 2.0));
+                Map.entry("max_health", 40.0),
+                Map.entry("attack_damage", 10.0),
+                Map.entry("attack_knockback", 1.0),
+                Map.entry("armor", 16.0),
+                Map.entry("armor_toughness", 8.0),
+                Map.entry("knockback_resistance", 1.0),
+                Map.entry("movement_speed", 0.06),
+                Map.entry("flying_speed", 0.06),
+                Map.entry("step_height", 1.0),
+                Map.entry("block_break_speed", 1.5),
+                Map.entry("block_interaction_range", 2.0),
+                Map.entry("entity_interaction_range", 2.0));
     }
 
     @Override
@@ -94,8 +92,8 @@ public final class Deus extends Raca {
     @Override
     public void aoTransformar(Player p) {
         p.getWorld().strikeLightningEffect(p.getLocation());
-        som(p, Sound.ENTITY_RAVAGER_ROAR, 2f, 0.6f);
-        som(p, Sound.BLOCK_BEACON_ACTIVATE, 2f, 1f);
+        som(p, "entity.ravager.roar", 2f, 0.6f);
+        som(p, "block.beacon.activate", 2f, 1f);
         p.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, p.getLocation().add(0, 1, 0), 120, 0.8, 1.5, 0.8, 0.4);
         // Rugido divino: fere e empurra criaturas em volta e cai um raio em cada uma (nao atinge jogadores)
         for (Entity e : p.getNearbyEntities(8, 4, 8)) {
@@ -111,7 +109,7 @@ public final class Deus extends Raca {
 
     @Override
     public void aoDestransformar(Player p) {
-        som(p, Sound.BLOCK_BEACON_DEACTIVATE, 1.5f, 1f);
+        som(p, "block.beacon.deactivate", 1.5f, 1f);
     }
 
     @Override

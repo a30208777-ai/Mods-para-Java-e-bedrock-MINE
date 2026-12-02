@@ -1,6 +1,6 @@
 # Mods One Mapas — Java e Bedrock
 
-Sete mods de raças (6 raças + o Deus, só para operadores) com transformação para Minecraft **Java** (servidor Paper 26.3) e **Bedrock** (Add-ons 1.26.30+),
+Sete mods de raças (6 raças + o Deus, só para operadores) com transformação para Minecraft **Java** (servidor Paper **1.21 até 26.3**) e **Bedrock** (Add-ons 1.26.30+),
 todos interligados pelo mod-núcleo **One Mapas Official Mods Container**.
 
 | Mod | Transformação | Forma normal | Forma transformada | Fraqueza / Inimigo |
@@ -22,6 +22,7 @@ Sempre atualize **o Container e as raças juntos**, na mesma versão.
 
 | Versão | Mudanças |
 |---|---|
+| 1.2.1 | **Correção:** plugins agora carregam em servidores **Paper 1.21 a 26.3** (antes só 26.3); atributos e sons pelo nome |
 | 1.2.0 | Java: **Grimório das Raças** e **Amuleto de Transformação** (funcionam no celular/Bedrock); Agachar + F sem raça abre o menu; `/raca itens` |
 | 1.1.0 | Raça **Deus** (só operadores); o Container passa a aceitar raças restritas; Bedrock usa `@minecraft/server` 2.1.0 |
 | 1.0.0 | Container + Lobisomem, Vampiro, Anão, Fada, Elfo e Orc |
@@ -38,10 +39,10 @@ Nenhum mod de raça funciona sozinho. O Container é quem:
 
 ---
 
-## Java (Paper 26.3)
+## Java (Paper 1.21 até 26.3)
 Arquivos na pasta [`downloads/`](downloads): `OneMapasOfficialModsContainer-<versão>.jar` + os mods que quiser (`OneMapas-Lobisomem-<versão>.jar`, …).
 
-1. Servidor **Paper 26.3** com **Java 25**.
+1. Servidor **Paper** (ou Purpur/Folia baseado em Paper) de **1.21 até 26.3**, com **Java 21** ou mais novo. Não funciona em Spigot/CraftBukkit puro.
 2. Coloque o Container e os mods de raça na pasta `plugins/` e reinicie.
 3. Funciona com o cliente Java normal (sem instalar nada no PC dos jogadores).
 
@@ -49,13 +50,18 @@ Arquivos na pasta [`downloads/`](downloads): `OneMapasOfficialModsContainer-<ver
 - Ao entrar pela primeira vez você recebe o **Grimório das Raças** (usar = escolher raça) e o **Amuleto de Transformação** (usar = transformar / voltar). Perdeu? `/raca itens`.
 - **Agachar + F** (trocar de mão): sem raça abre o menu de escolha; com raça transforma / volta ao normal.
 - `/raca` abre o menu; `/raca transformar` transforma.
+- Dar o Grimório por comando (1.21 até 1.21.4):
+  `minecraft:give @s minecraft:book[minecraft:custom_name='{"text":"Grimorio das Racas","color":"light_purple","italic":false}',minecraft:enchantment_glint_override=true,minecraft:custom_data={PublicBukkitValues:{"onemapascontainer:item":"grimorio"}}]`
+- Dar o Grimório por comando (1.21.5 até 26.x):
+  `minecraft:give @s minecraft:book[minecraft:custom_name={text:"Grimorio das Racas",color:"light_purple",italic:false},minecraft:enchantment_glint_override=true,minecraft:custom_data={PublicBukkitValues:{"onemapascontainer:item":"grimorio"}}]`
+- Para o Amuleto, troque `book` por `amethyst_shard`, o nome por `Amuleto de Transformacao` e `"grimorio"` por `"amuleto"`.
 - Jogadores do **Bedrock/celular** que entram no servidor Java: usem o Grimório e o Amuleto (não precisa de tecla F).
 - `/raca info`, `/raca lista`, `/raca remover`.
 - Admin: `/raca definir <jogador> <raça|nenhuma>` (permissão `onemapas.admin`).
 - **Deus:** só quem é operador (`/op`) ou tem a permissão `onemapas.raca.deus` consegue pegar. Quem perde o op perde a raça.
 - `plugins/OneMapasContainer/config.yml`: trocar de raça permitido, tempo de espera, multiplicador de rivalidade.
 
-**Compilar:** `cd java && mvn package` (Java 25) → jars em `java/dist/`.
+**Compilar:** `cd java && mvn package` (Java 21) → jars em `java/dist/`.
 
 ## Bedrock (Add-ons, 1.26.30+)
 Arquivos na pasta [`downloads/`](downloads):

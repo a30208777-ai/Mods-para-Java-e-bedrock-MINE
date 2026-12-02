@@ -1,7 +1,7 @@
 name: OneMapasOrc
 version: '${project.version}'
 main: br.onemapas.orc.OrcPlugin
-api-version: '26.3'
+api-version: '1.21'
 description: Raca Orc com Furia Orc, tamanho gigante, rugido e forca bruta. Requer o One Mapas Official Mods Container.
 authors: [One Mapas]
 depend: [OneMapasContainer]

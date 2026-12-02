@@ -25,7 +25,6 @@ import org.bukkit.GameMode;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Registry;
-import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
@@ -168,7 +167,7 @@ public final class OneMapasContainer extends JavaPlugin implements OneMapasApi {
             p.sendMessage(Component.text("Agora voce e um(a) ", NamedTextColor.GOLD)
                     .append(Component.text(nova.nome(), nova.cor()))
                     .append(Component.text("! Use o Amuleto de Transformacao (ou Agache + F) para: " + nova.nomeTransformacao(), NamedTextColor.GOLD)));
-            p.getWorld().playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1f);
+            p.getWorld().playSound(p.getLocation(), "entity.player.levelup", 1f, 1f);
             p.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, p.getLocation().add(0, 1, 0), 40, 0.4, 0.8, 0.4, 0.2);
         }
         aplicarAtributos(p);
@@ -253,16 +252,19 @@ public final class OneMapasContainer extends JavaPlugin implements OneMapasApi {
             return;
         }
         boolean t = transformado(p);
-        Map<Attribute, Double> bonus = new HashMap<>(r.atributos(t));
+        Map<String, Double> bonus = new HashMap<>(r.atributos(t));
         double escala = r.escala(t);
-        if (escala != 1.0) bonus.merge(Attribute.SCALE, escala - 1.0, Double::sum);
-        for (Map.Entry<Attribute, Double> e : bonus.entrySet()) {
-            AttributeInstance inst = p.getAttribute(e.getKey());
+        if (escala != 1.0) bonus.merge("scale", escala - 1.0, Double::sum);
+        for (Map.Entry<String, Double> e : bonus.entrySet()) {
+            Attribute a = Raca.atributo(e.getKey());
+            if (a == null) continue; // atributo nao existe nesta versao do servidor
+            AttributeInstance inst = p.getAttribute(a);
             if (inst == null || e.getValue() == 0) continue;
             inst.addModifier(new AttributeModifier(chaveModificador, e.getValue(),
                     AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.ANY));
         }
-        AttributeInstance vida = p.getAttribute(Attribute.MAX_HEALTH);
+        Attribute maxVida = Raca.atributo("max_health");
+        AttributeInstance vida = maxVida == null ? null : p.getAttribute(maxVida);
         if (vida != null && p.getHealth() > vida.getValue()) p.setHealth(vida.getValue());
         ajustarVoo(p, r.podeVoar(t));
     }

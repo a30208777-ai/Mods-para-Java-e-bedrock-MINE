@@ -1,7 +1,7 @@
 name: OneMapasDeus
 version: '${project.version}'
 main: br.onemapas.deus.DeusPlugin
-api-version: '26.3'
+api-version: '1.21'
 description: Raca Deus - tem os poderes de todas as racas. Somente operadores. Requer o One Mapas Official Mods Container.
 authors: [One Mapas]
 depend: [OneMapasContainer]
