@@ -16,12 +16,13 @@ todos interligados pelo mod-núcleo **One Mapas Official Mods Container**.
 **Rivalidades (interligação):** atacar uma raça inimiga causa **+25% de dano**.
 
 ## Versão
-Versão atual: **1.1.0** (arquivo [`VERSAO`](VERSAO)). **A cada nova versão, todos os pacotes sobem de versão juntos**:
+Versão atual: **1.2.0** (arquivo [`VERSAO`](VERSAO)). **A cada nova versão, todos os pacotes sobem de versão juntos**:
 os jars, o `plugin.yml`, os `manifest.json` do Bedrock e as dependências entre os packs.
 Sempre atualize **o Container e as raças juntos**, na mesma versão.
 
 | Versão | Mudanças |
 |---|---|
+| 1.2.0 | Java: **Grimório das Raças** e **Amuleto de Transformação** (funcionam no celular/Bedrock); Agachar + F sem raça abre o menu; `/raca itens` |
 | 1.1.0 | Raça **Deus** (só operadores); o Container passa a aceitar raças restritas; Bedrock usa `@minecraft/server` 2.1.0 |
 | 1.0.0 | Container + Lobisomem, Vampiro, Anão, Fada, Elfo e Orc |
 
@@ -45,8 +46,10 @@ Arquivos na pasta [`downloads/`](downloads): `OneMapasOfficialModsContainer-<ver
 3. Funciona com o cliente Java normal (sem instalar nada no PC dos jogadores).
 
 **Como jogar**
-- `/raca` — abre o menu para escolher a raça.
-- **Agachar + F** (trocar de mão) — transformar / voltar ao normal. Ou `/raca transformar`.
+- Ao entrar pela primeira vez você recebe o **Grimório das Raças** (usar = escolher raça) e o **Amuleto de Transformação** (usar = transformar / voltar). Perdeu? `/raca itens`.
+- **Agachar + F** (trocar de mão): sem raça abre o menu de escolha; com raça transforma / volta ao normal.
+- `/raca` abre o menu; `/raca transformar` transforma.
+- Jogadores do **Bedrock/celular** que entram no servidor Java: usem o Grimório e o Amuleto (não precisa de tecla F).
 - `/raca info`, `/raca lista`, `/raca remover`.
 - Admin: `/raca definir <jogador> <raça|nenhuma>` (permissão `onemapas.admin`).
 - **Deus:** só quem é operador (`/op`) ou tem a permissão `onemapas.raca.deus` consegue pegar. Quem perde o op perde a raça.

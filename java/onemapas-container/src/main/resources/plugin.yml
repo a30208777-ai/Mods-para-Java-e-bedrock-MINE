@@ -7,7 +7,7 @@ authors: [One Mapas]
 commands:
   raca:
     description: Escolher, ver e transformar sua raca.
-    usage: /raca [menu|escolher|transformar|info|lista|remover|definir]
+    usage: /raca [menu|escolher|transformar|itens|info|lista|remover|definir]
     aliases: [racas, onemapas]
 permissions:
   onemapas.admin:
