@@ -15,6 +15,19 @@ todos interligados pelo mod-núcleo **One Mapas Official Mods Container**.
 
 **Rivalidades (interligação):** atacar uma raça inimiga causa **+25% de dano**.
 
+## Versão
+Versão atual: **1.1.0** (arquivo [`VERSAO`](VERSAO)). **A cada nova versão, todos os pacotes sobem de versão juntos**:
+os jars, o `plugin.yml`, os `manifest.json` do Bedrock e as dependências entre os packs.
+Sempre atualize **o Container e as raças juntos**, na mesma versão.
+
+| Versão | Mudanças |
+|---|---|
+| 1.1.0 | Raça **Deus** (só operadores); o Container passa a aceitar raças restritas; Bedrock usa `@minecraft/server` 2.1.0 |
+| 1.0.0 | Container + Lobisomem, Vampiro, Anão, Fada, Elfo e Orc |
+
+Para lançar uma nova versão: `python3 versao.py patch|minor|major` (ou `python3 versao.py 1.4.2`).
+Esse comando sobe a versão em tudo, compila e atualiza a pasta `downloads/`.
+
 ## ⚠️ Obrigatório: One Mapas Official Mods Container
 Nenhum mod de raça funciona sozinho. O Container é quem:
 - guarda a raça de cada jogador e abre o **menu de escolha**;
@@ -25,7 +38,7 @@ Nenhum mod de raça funciona sozinho. O Container é quem:
 ---
 
 ## Java (Paper 26.3)
-Arquivos na pasta [`downloads/`](downloads): `OneMapasOfficialModsContainer-1.0.0.jar` + os mods que quiser (`OneMapas-Lobisomem-1.0.0.jar`, …).
+Arquivos na pasta [`downloads/`](downloads): `OneMapasOfficialModsContainer-<versão>.jar` + os mods que quiser (`OneMapas-Lobisomem-<versão>.jar`, …).
 
 1. Servidor **Paper 26.3** com **Java 25**.
 2. Coloque o Container e os mods de raça na pasta `plugins/` e reinicie.
@@ -43,8 +56,8 @@ Arquivos na pasta [`downloads/`](downloads): `OneMapasOfficialModsContainer-1.0.
 
 ## Bedrock (Add-ons, 1.26.30+)
 Arquivos na pasta [`downloads/`](downloads):
-- `OneMapas-TODOS.mcaddon` — tudo de uma vez (mais fácil), **ou**
-- `OneMapasOfficialModsContainer.mcaddon` + os `.mcpack` das raças que quiser.
+- `OneMapas-TODOS-<versão>.mcaddon` — tudo de uma vez (mais fácil), **ou**
+- `OneMapasOfficialModsContainer-<versão>.mcaddon` + os `.mcpack` das raças que quiser.
 
 1. Abra o arquivo no celular/PC → o Minecraft importa sozinho.
 2. Nas configurações do mundo, ative em **Pacotes de comportamento** o Container **e** os mods de raça (o pacote de recursos do Container entra junto).

@@ -4,7 +4,9 @@ import json, os, uuid
 
 RAIZ = os.path.join(os.path.dirname(__file__), "..")
 NS = uuid.UUID("6f0a1c2e-0a4e-4d6b-9a51-0e3a2c1b0001")
-VERSAO = [1, 0, 0]
+# versao unica do projeto: arquivo VERSAO na raiz (altere com: python3 versao.py)
+with open(os.path.join(os.path.dirname(__file__), "..", "..", "VERSAO"), encoding="utf-8") as _f:
+    VERSAO = [int(x) for x in _f.read().strip().split(".")]
 SERVER = "2.1.0"
 SERVER_UI = "2.0.0"
 MIN_ENGINE = [1, 26, 30]
