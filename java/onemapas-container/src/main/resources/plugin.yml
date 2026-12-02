@@ -1,0 +1,15 @@
+name: OneMapasContainer
+version: '${project.version}'
+main: br.onemapas.container.OneMapasContainer
+api-version: '26.3'
+description: One Mapas Official Mods Container - nucleo que interliga os mods de racas (Lobisomem, Vampiro, Anao, Fada, Elfo, Orc).
+authors: [One Mapas]
+commands:
+  raca:
+    description: Escolher, ver e transformar sua raca.
+    usage: /raca [menu|escolher|transformar|info|lista|remover|definir]
+    aliases: [racas, onemapas]
+permissions:
+  onemapas.admin:
+    description: Definir raca de outros jogadores.
+    default: op

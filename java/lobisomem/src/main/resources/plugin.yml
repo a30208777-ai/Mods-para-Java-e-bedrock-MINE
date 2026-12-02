@@ -1,0 +1,7 @@
+name: OneMapasLobisomem
+version: '${project.version}'
+main: br.onemapas.lobisomem.LobisomemPlugin
+api-version: '26.3'
+description: Raca Lobisomem com transformacao em lobo (lua cheia forca a transformacao). Requer o One Mapas Official Mods Container.
+authors: [One Mapas]
+depend: [OneMapasContainer]

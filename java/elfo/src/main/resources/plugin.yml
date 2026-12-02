@@ -1,0 +1,7 @@
+name: OneMapasElfo
+version: '${project.version}'
+main: br.onemapas.elfo.ElfoPlugin
+api-version: '26.3'
+description: Raca Elfo com Graca Elfica, arcos mais fortes e agilidade. Requer o One Mapas Official Mods Container.
+authors: [One Mapas]
+depend: [OneMapasContainer]

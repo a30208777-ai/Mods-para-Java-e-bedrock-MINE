@@ -1,0 +1,7 @@
+name: OneMapasAnao
+version: '${project.version}'
+main: br.onemapas.anao.AnaoPlugin
+api-version: '26.3'
+description: Raca Anao com Furia da Montanha, mineracao rapida e minerios em dobro. Requer o One Mapas Official Mods Container.
+authors: [One Mapas]
+depend: [OneMapasContainer]
